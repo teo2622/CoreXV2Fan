@@ -236,7 +236,7 @@ mod testler {
         assert_eq!(Komut::LedAc.argumanlar(), vec![0x00, 0x04, 0x01]);
     }
 
-    /// `yakalamalar/6_synapse_acilis.pcapng` icindeki dort cerceve, bayt bayt (CRC kayittaki).
+    /// `captures/6_synapse_startup.pcapng` icindeki dort cerceve, bayt bayt (CRC kayittaki).
     #[test]
     fn synapse_acilis_cerceveleri() {
         let cerceve = |bas: &[u8], crc: u8| {

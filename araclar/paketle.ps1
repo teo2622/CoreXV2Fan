@@ -40,13 +40,14 @@ foreach ($kodlama in 'iso-8859-1', 'utf-16') {
     }
 }
 
-$klasor = "target\tasinabilir\CoreXV2Fan_$surum"
+$klasor = "target\portable\CoreXV2Fan_$surum"
 if (Test-Path $klasor) { Remove-Item $klasor -Recurse -Force -Confirm:$false }
 New-Item -ItemType Directory -Force $klasor | Out-Null
 Copy-Item $exe, THIRD_PARTY.md, THIRD_PARTY_LICENSES.txt $klasor
 Copy-Item LICENSE "$klasor\LICENSE.txt"
-Compress-Archive $klasor "dist\CoreXV2Fan_${surum}_tasinabilir.zip" -Force
+New-Item -ItemType Directory -Force dist | Out-Null
+Compress-Archive $klasor "dist\CoreXV2Fan_${surum}_portable.zip" -Force
 
 $kurulum = "target\release\bundle\nsis\CoreXV2Fan_${surum}_x64-setup.exe"
-Get-Item $kurulum, "dist\CoreXV2Fan_${surum}_tasinabilir.zip" |
+Get-Item $kurulum, "dist\CoreXV2Fan_${surum}_portable.zip" |
     ForEach-Object { '{0}  {1:N2} MB  SHA256 {2}' -f $_.Name, ($_.Length / 1MB), (Get-FileHash $_.FullName).Hash }

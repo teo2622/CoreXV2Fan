@@ -24,7 +24,7 @@
 ; sablonun degiskenleri ($CmdLineInstallDir gibi) sadece makrolarin icinde kullanilabilir;
 ; makrolar sonradan acilir.
 
-; 1.1'in sabit kurulum yeri (src/arka_uc.py, KURULUM_DIZIN) ve 2.x'in varsayilani
+; 1.1'in sabit kurulum yeri (KURULUM_DIZIN) ve 2.x'in varsayilani
 ; (sadece deneme betikleri baska bir klasor verir)
 !ifndef COREX_DIZIN
   !define COREX_DIZIN "$LOCALAPPDATA\Programs\CoreXV2Fan"
@@ -106,7 +106,7 @@ Function CoreXBoyutOku
 FunctionEnd
 
 ; Kaldirma kaydi 1.1'in mi ("CoreXV2Fan.exe" --kaldir) ve 1.1 hangi boyutu yazmis?
-; (src/kurulum_govde.py, kayit_ekle: EstimatedSize = exe boyutu // 1024)
+; (1.1 kurulumu, kayit_ekle: EstimatedSize = exe boyutu // 1024)
 Function CoreXKayitOku
   StrCpy $CoreXEskiKayit 0
   StrCpy $CoreXKayitKb ""

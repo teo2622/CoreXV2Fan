@@ -22,7 +22,7 @@ request will be approved by hand.
 
 - Only the files of this project: the app (`CoreXV2Fan.exe`) and its installer.
 - Only files built from the source code in this repository by the
-  [build workflow](../.github/workflows/derle.yml) on GitHub.
+  [build workflow](../.github/workflows/build.yml) on GitHub.
 
 Until then you can compare a file with the SHA-256 value on its Releases page.
 
@@ -64,7 +64,7 @@ onaylanacak.
 
 - Sadece bu projenin dosyaları: uygulama (`CoreXV2Fan.exe`) ve kurulum dosyası.
 - Sadece bu depodaki kaynak koddan, GitHub'daki
-  [derleme akışıyla](../.github/workflows/derle.yml) üretilen dosyalar.
+  [derleme akışıyla](../.github/workflows/build.yml) üretilen dosyalar.
 
 O zamana kadar indirdiğin dosyayı Releases sayfasındaki SHA-256 değeriyle
 karşılaştırabilirsin.

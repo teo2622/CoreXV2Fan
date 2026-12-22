@@ -1,209 +1,14 @@
 # Core X V2 Fan
 
-[Türkçe](#türkçe) · [English](#english)
+[English](#english) · [Türkçe](#türkçe)
 
-> **Durum:** Sürüm 2.0, gerçek bir Core X V2'de AMD Radeon RX 9070 XT ve Noctua
-> NF-A12x25 G2 fanla denendi. NVIDIA kartlar, kutunun kendi fanı ve taşınabilir
-> sürüm henüz denenmedi.
->
 > **Status:** Version 2.0 has been tested on a real Core X V2 with an AMD Radeon
 > RX 9070 XT and a Noctua NF-A12x25 G2 fan. NVIDIA cards, the enclosure's own fan and
 > the portable version have not been tested yet.
-
----
-
-## Türkçe
-
-Razer Core X V2 harici ekran kartı kutusunun fanını ve logo ışığını yöneten
-küçük bir Windows uygulaması. Tepside çalışır ve fanı, senin çizdiğin eğriye
-göre döndürür.
-
-<img src="docs/ekran/ana_tr.png" width="760" alt="Ana ekran: sıcaklıklar, fan devri ve düzenlenebilir fan eğrisi">
-
-**Bu resmi bir araç değildir.** Razer Inc. ile ilgisi yoktur ve Razer
-tarafından desteklenmez. Razer ve Synapse, Razer Inc.'in markalarıdır.
-
-Bu uygulamayı Claude Code ile kendim için yaptım, yayınlamak gibi bir düşüncem
-yoktu. Ama hazır yapmışken GitHub'da paylaşayım, başkaları da kullanabilsin dedim.
-
-### Ne yapar?
-
-- Fan devrini kasa sıcaklığına, GPU sıcaklığına ya da hangisi daha yüksek devir
-  istiyorsa ona göre ayarlar.
-- Hazır profiller: Sessiz, Dengeli, Performans. Kendi profillerini oluşturup
-  dosya olarak içe ve dışa aktarabilirsin.
-- Logo ışığının parlaklığını ve efektini (sabit / nefes) ayarlar, istersen
-  ekran kapanınca söndürür.
-- GPU sıcaklığı, güç, voltaj, saat ve yük değerlerini gösterir (sürücün
-  hangilerini veriyorsa).
-- Hazır temalar, kendi renklerin ve arka plan desenin; Türkçe ve İngilizce arayüz.
-
-Uygulama internete bağlanmaz ve veri göndermez.
-
-### Görüntüler
-
-Görüntülerdeki değerler örnektir.
-
-**Hazır temalar:** Klasik, Buz, Ametist, Kağıt
-
-<img src="docs/ekran/temalar_tr.png" width="760" alt="Ana ekranın dört hazır temadaki görünümü">
-
-**Logo ışığı**
-
-<img src="docs/ekran/isik_tr.png" width="760" alt="Işık bölümü: parlaklık, efekt ve ekran kapanınca söndürme">
-
-### Neler destekleniyor?
-
-- **Kutu:** sadece Razer Core X V2. Diğer Core modelleri desteklenmez.
-- **Windows:** Windows 11, 64 bit (x64).
-- **Ekran kartı:** AMD ve NVIDIA. NVIDIA desteği yazıldı ama gerçek bir kartla
-  **denenmedi**. NVIDIA kartlarda hot spot ve bellek sıcaklığı ile voltaj
-  okunmaz; eğri çekirdek sıcaklığını kullanır. Kart okunamazsa fan sadece kasa
-  sıcaklığına göre döner.
-
-### Fan sınırları ve sorumluluk
-
-| Ayarlar > Fan > Fan tipi | Devir aralığı |
-|---|---|
-| Noctua NF-A12x25 (varsayılan) | 400–1800 rpm |
-| Kutunun kendi fanı | 1000–2800 rpm |
-| Özel | 300–2800 rpm arasında, sınırları sen girersin |
-
-- Uygulama fanı hiçbir zaman durdurmaz ve 300 rpm'in altına ayarlamaz.
-- İlk açılışta sorulan fan tipini doğru seç. Düşük devir daha az soğutma
-  demektir; yük altında sıcaklıkları kontrol et. Soruyu cevaplayana kadar fan
-  1000 rpm'in altına inmez; atlarsan "Kutunun kendi fanı" seçilir.
-- **Kutunun fanını değiştirmek senin sorumluluğundadır.** Kutunun garantisini
-  etkileyebilir. Uygulama garanti verilmeden, olduğu gibi sunulur
-  (bkz. [LICENSE](LICENSE)).
-
-### Kurulum
-
-İki yol var; dosyalar projenin GitHub sayfasındaki **Releases** bölümünde:
-
-- **Kurulum dosyası:** `CoreXV2Fan_2.0.0_x64-setup.exe`. Yönetici izni istemez,
-  `%LOCALAPPDATA%\Programs\CoreXV2Fan` klasörüne kurar.
-- **Taşınabilir sürüm:** `CoreXV2Fan_2.0.0_tasinabilir.zip`. Zip'i kalıcı bir
-  klasöre çıkar ve içindeki `CoreXV2Fan.exe`yi çalıştır; kurulum gerekmez. Diğer
-  dosyalar lisans metinleridir. Ayarlarını yine `%APPDATA%\CoreXV2Fan` klasöründe
-  tutar. "Windows açılınca başlat"ı açarsan exe'nin o anki yeri kaydedilir;
-  klasörü sonra taşırsan ayarı kapatıp yeniden aç.
-
-**SmartScreen uyarısı:** Dosyalar dijital olarak imzalı değil. Windows bu yüzden
-"Windows kişisel bilgisayarınızı korudu" diyebilir. Dosyayı bu projenin Releases
-sayfasından indirdiysen **Ek bilgi > Yine de çalıştır** ile devam edebilirsin.
-Emin değilsen kaynaktan kendin derle.
-
-**WebView2:** Uygulama penceresi Microsoft Edge WebView2 ile çizilir; Windows
-11'de hazır gelir. Sadece bilgisayarda yoksa kurulum programı onu Microsoft'tan
-indirir. Olabilecek tek indirme budur ve onu uygulama değil, kurulum programı
-yapar. Taşınabilir sürüm WebView2 indirmez.
-
-**Güncelleme:** Önce uygulamayı tepsi menüsündeki **Çıkış** ile kapat; böylece fan
-kutuya bırakılır. Sonra yeni kurulum dosyasını çalıştır (taşınabilir sürümde
-klasördeki dosyaları yenileriyle değiştir) ve uygulamayı yeniden aç. Eskisini
-kaldırman gerekmez. Uygulama yeni sürüm olup olmadığını kendisi denetlemez.
-
-**Sürüm 1.1'den geçiş:** Önce 1.1'i tepsi menüsünden kapat, sonra kurulumu
-çalıştır. Tepsiden kapatılan 1.1 fanı sabit bir devirde bırakır (varsayılan 1000 rpm).
-Açık kalırsa kurulum onu zorla kapatır ve fan son devrinde kalır. İki durumda da
-fan, 2.0 açılana kadar sıcaklığa tepki vermez. **Bu yüzden kurulum biter bitmez
-2.0'ı aç.** Ayarların ve profillerin ilk açılışta
-taşınır; eski ayar dosyası `ayarlar_v1.json` olarak saklanır. Eski exe, kurulum
-klasöründe `CoreXV2Fan_v1.exe.bak` adıyla durur. Kurulum yarıda hata verirse eski
-exe'yi yerine koymaya çalışır ve sonucu söyler. LibreHardwareMonitor artık gerekmez.
-
-### Razer Synapse ile birlikte kullanmak
-
-Synapse'i hiç kullanmıyorsan kapat ve Windows ile başlamasını engelle.
-
-Synapse'i fare, klavye gibi başka cihazlar için kullanıyorsan açık kalabilir.
-Synapse, kutu bağlıyken Core X V2 bölümünü kaldırmana izin vermez; fanı
-yönetmesini şöyle bıraktırırsın:
-
-1. Synapse'te **Core X V2** cihazını aç.
-2. **Fan Control** bölümünde **Auto (Default)** seç.
-
-Bu ayarda Synapse'in fana yazmadığını, sadece okuduğunu gördük. Synapse
-açıkken fan yine de başka bir devre giderse uygulama önce kendi devrini bir kez
-yeniden uygular. Çakışma sürerse fana yazmayı bırakır ve bunu pencerede söyler.
-Synapse'i düzelttikten sonra **Tekrar dene**'ye bas ya da Synapse'i kapat.
-
-### Bilmen iyi olur
-
-- Uygulama kasa sıcaklığını kutuya bağlanınca ve sonra 30 saniyede bir sorar; kutu
-  değişiklikleri kendisi de bildirir. Kutu soruya cevap vermezse ilk değerin
-  gelmesi birkaç dakika sürebilir. O sırada GPU okunabiliyorsa GPU
-  eğrisi kullanılır; okunamıyorsa fan Ayarlar > Fan > **Sıcaklık yokken devir**
-  değerinde döner (varsayılan 1000 rpm).
-- Kutu bir süre fan komutlarını kabul etmezse (örneğin uykudan sonra) uygulama
-  bunu pencerede söyler ve kabul edilene kadar denemeyi sürdürür.
-- Uygulama kapanınca fan, varsayılan olarak kutunun kendi yönetimine (Auto)
-  bırakılır. Bunu Ayarlar > Fan'dan değiştirebilirsin.
-- Bu sadece uygulama normal kapandığında olur. Uygulama çökerse ya da Görev
-  Yöneticisi'nden sonlandırılırsa fan elle yönetimde ve son devrinde kalır;
-  sıcaklık artsa da hızlanmaz. Uygulamayı yeniden aç.
-
-### Ayarlar nerede?
-
-`%APPDATA%\CoreXV2Fan` klasöründe:
-
-- `ayarlar.json`: ayarlar ve profiller
-- `gunluk.txt`: günlük; sorun bildirirken işe yarar
-
-### Kaldırma
-
-1. Uygulamayı tepsi menüsündeki **Çıkış** ile kapat. Böylece fan, seçtiğin
-   kapanış ayarına göre bırakılır.
-2. Windows **Ayarlar > Uygulamalar > Yüklü uygulamalar > CoreXV2Fan > Kaldır**.
-
-Kaldırma, uygulamayı, "Windows açılınca başlat" kaydını ve varsa 1.1'in yedeğini
-(`CoreXV2Fan_v1.exe.bak`) siler. 1.1'e dönmek istersen o dosyayı önce başka bir
-yere kopyala. Ayarların
-`%APPDATA%\CoreXV2Fan` klasöründe kalır; onları da istemiyorsan klasörü kendin
-sil. Kaldırma penceresindeki "Uygulama verilerini sil" kutusu bu klasörü değil,
-sadece pencerenin önbelleğini siler.
-
-Taşınabilir sürümde önce "Windows açılınca başlat"ı kapat, uygulamadan çık, sonra
-klasörünü sil.
-
-### Kaynaktan derleme
-
-Gerekenler: Windows 11 x64, [Rust](https://rustup.rs) (stable, MSVC) ve
-Visual Studio Build Tools ("C++ ile masaüstü geliştirme"). Node gerekmez.
-
-```powershell
-cargo install tauri-cli --version "^2" --locked
-cargo test --workspace
-cargo tauri build
-```
-
-- Kurulum dosyası: `target\release\bundle\nsis\CoreXV2Fan_2.0.0_x64-setup.exe`
-- Yayın paketlerini (kurulum dosyası ve taşınabilir zip) tek komutla üretmek için:
-
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File araclar\paketle.ps1
-  ```
-
-  Betik, bilgisayarının klasör yollarını exe'den temizler. Düz `cargo tauri build`
-  çıktısında bu yollar, Windows kullanıcı adınla birlikte kalır.
-
-İlk derleme, kurulum dosyasını üreten NSIS'i indirir.
-
-`src/`, `derle.py`, `test/` ve `dist/` altındaki Python dosyaları eski 1.1
-sürümüne aittir. Kutunun USB komutları [docs/PROTOKOL.md](docs/PROTOKOL.md)
-dosyasında.
-
-### İmza politikası (Code signing policy)
-
-Dosyalar henüz imzalı değil. Kimin neyi, nasıl imzalayacağı ve gizlilik bilgisi:
-[Code signing policy](docs/CODE_SIGNING_POLICY.md#türkçe).
-
-### Lisans
-
-Uygulama [MIT](LICENSE) lisanslıdır. Arka plan desenleri Pattern Monster (MIT),
-yazı tipi Saira (SIL OFL 1.1). Tam liste: [THIRD_PARTY.md](THIRD_PARTY.md);
-lisans metinleri: [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+>
+> **Durum:** Sürüm 2.0, gerçek bir Core X V2'de AMD Radeon RX 9070 XT ve Noctua
+> NF-A12x25 G2 fanla denendi. NVIDIA kartlar, kutunun kendi fanı ve taşınabilir
+> sürüm henüz denenmedi.
 
 ---
 
@@ -213,7 +18,7 @@ A small Windows app that controls the fan and the logo light of the Razer
 Core X V2 external graphics enclosure. It runs in the tray and drives the fan
 along a curve you draw.
 
-<img src="docs/ekran/ana_en.png" width="760" alt="Main screen: temperatures, fan speed and the editable fan curve">
+<img src="docs/screenshots/main_en.png" width="760" alt="Main screen: temperatures, fan speed and the editable fan curve">
 
 **This is not an official tool.** It is not affiliated with or supported by
 Razer Inc. Razer and Synapse are trademarks of Razer Inc.
@@ -243,11 +48,11 @@ The values in the screenshots are examples.
 
 **Built-in themes:** Classic, Frost, Amethyst, Paper
 
-<img src="docs/ekran/temalar_en.png" width="760" alt="The main screen in the four built-in themes">
+<img src="docs/screenshots/themes_en.png" width="760" alt="The main screen in the four built-in themes">
 
 **Logo light**
 
-<img src="docs/ekran/isik_en.png" width="760" alt="Light section: brightness, effect and turning off with the display">
+<img src="docs/screenshots/light_en.png" width="760" alt="Light section: brightness, effect and turning off with the display">
 
 ### What is supported
 
@@ -393,9 +198,8 @@ cargo tauri build
 
 The first build downloads NSIS, which creates the installer.
 
-The Python files in `src/`, `derle.py`, `test/` and `dist/` belong to the old
-version 1.1. The enclosure's USB commands are in
-[docs/PROTOKOL.md](docs/PROTOKOL.md) (in Turkish).
+The enclosure's USB commands are in [docs/PROTOCOL.md](docs/PROTOCOL.md). Names and
+comments in the code are in Turkish for now.
 
 ### Code signing policy
 
@@ -408,3 +212,197 @@ The app is licensed under [MIT](LICENSE). Background patterns are from Pattern
 Monster (MIT), the font is Saira (SIL OFL 1.1). Full list:
 [THIRD_PARTY.md](THIRD_PARTY.md); license texts:
 [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+
+---
+
+## Türkçe
+
+Razer Core X V2 harici ekran kartı kutusunun fanını ve logo ışığını yöneten
+küçük bir Windows uygulaması. Tepside çalışır ve fanı, senin çizdiğin eğriye
+göre döndürür.
+
+<img src="docs/screenshots/main_tr.png" width="760" alt="Ana ekran: sıcaklıklar, fan devri ve düzenlenebilir fan eğrisi">
+
+**Bu resmi bir araç değildir.** Razer Inc. ile ilgisi yoktur ve Razer
+tarafından desteklenmez. Razer ve Synapse, Razer Inc.'in markalarıdır.
+
+Bu uygulamayı Claude Code ile kendim için yaptım, yayınlamak gibi bir düşüncem
+yoktu. Ama hazır yapmışken GitHub'da paylaşayım, başkaları da kullanabilsin dedim.
+
+### Ne yapar?
+
+- Fan devrini kasa sıcaklığına, GPU sıcaklığına ya da hangisi daha yüksek devir
+  istiyorsa ona göre ayarlar.
+- Hazır profiller: Sessiz, Dengeli, Performans. Kendi profillerini oluşturup
+  dosya olarak içe ve dışa aktarabilirsin.
+- Logo ışığının parlaklığını ve efektini (sabit / nefes) ayarlar, istersen
+  ekran kapanınca söndürür.
+- GPU sıcaklığı, güç, voltaj, saat ve yük değerlerini gösterir (sürücün
+  hangilerini veriyorsa).
+- Hazır temalar, kendi renklerin ve arka plan desenin; Türkçe ve İngilizce arayüz.
+
+Uygulama internete bağlanmaz ve veri göndermez.
+
+### Görüntüler
+
+Görüntülerdeki değerler örnektir.
+
+**Hazır temalar:** Klasik, Buz, Ametist, Kağıt
+
+<img src="docs/screenshots/themes_tr.png" width="760" alt="Ana ekranın dört hazır temadaki görünümü">
+
+**Logo ışığı**
+
+<img src="docs/screenshots/light_tr.png" width="760" alt="Işık bölümü: parlaklık, efekt ve ekran kapanınca söndürme">
+
+### Neler destekleniyor?
+
+- **Kutu:** sadece Razer Core X V2. Diğer Core modelleri desteklenmez.
+- **Windows:** Windows 11, 64 bit (x64).
+- **Ekran kartı:** AMD ve NVIDIA. NVIDIA desteği yazıldı ama gerçek bir kartla
+  **denenmedi**. NVIDIA kartlarda hot spot ve bellek sıcaklığı ile voltaj
+  okunmaz; eğri çekirdek sıcaklığını kullanır. Kart okunamazsa fan sadece kasa
+  sıcaklığına göre döner.
+
+### Fan sınırları ve sorumluluk
+
+| Ayarlar > Fan > Fan tipi | Devir aralığı |
+|---|---|
+| Noctua NF-A12x25 (varsayılan) | 400–1800 rpm |
+| Kutunun kendi fanı | 1000–2800 rpm |
+| Özel | 300–2800 rpm arasında, sınırları sen girersin |
+
+- Uygulama fanı hiçbir zaman durdurmaz ve 300 rpm'in altına ayarlamaz.
+- İlk açılışta sorulan fan tipini doğru seç. Düşük devir daha az soğutma
+  demektir; yük altında sıcaklıkları kontrol et. Soruyu cevaplayana kadar fan
+  1000 rpm'in altına inmez; atlarsan "Kutunun kendi fanı" seçilir.
+- **Kutunun fanını değiştirmek senin sorumluluğundadır.** Kutunun garantisini
+  etkileyebilir. Uygulama garanti verilmeden, olduğu gibi sunulur
+  (bkz. [LICENSE](LICENSE)).
+
+### Kurulum
+
+İki yol var; dosyalar projenin GitHub sayfasındaki **Releases** bölümünde:
+
+- **Kurulum dosyası:** `CoreXV2Fan_2.0.0_x64-setup.exe`. Yönetici izni istemez,
+  `%LOCALAPPDATA%\Programs\CoreXV2Fan` klasörüne kurar.
+- **Taşınabilir sürüm:** `CoreXV2Fan_2.0.0_tasinabilir.zip`. Zip'i kalıcı bir
+  klasöre çıkar ve içindeki `CoreXV2Fan.exe`yi çalıştır; kurulum gerekmez. Diğer
+  dosyalar lisans metinleridir. Ayarlarını yine `%APPDATA%\CoreXV2Fan` klasöründe
+  tutar. "Windows açılınca başlat"ı açarsan exe'nin o anki yeri kaydedilir;
+  klasörü sonra taşırsan ayarı kapatıp yeniden aç.
+
+**SmartScreen uyarısı:** Dosyalar dijital olarak imzalı değil. Windows bu yüzden
+"Windows kişisel bilgisayarınızı korudu" diyebilir. Dosyayı bu projenin Releases
+sayfasından indirdiysen **Ek bilgi > Yine de çalıştır** ile devam edebilirsin.
+Emin değilsen kaynaktan kendin derle.
+
+**WebView2:** Uygulama penceresi Microsoft Edge WebView2 ile çizilir; Windows
+11'de hazır gelir. Sadece bilgisayarda yoksa kurulum programı onu Microsoft'tan
+indirir. Olabilecek tek indirme budur ve onu uygulama değil, kurulum programı
+yapar. Taşınabilir sürüm WebView2 indirmez.
+
+**Güncelleme:** Önce uygulamayı tepsi menüsündeki **Çıkış** ile kapat; böylece fan
+kutuya bırakılır. Sonra yeni kurulum dosyasını çalıştır (taşınabilir sürümde
+klasördeki dosyaları yenileriyle değiştir) ve uygulamayı yeniden aç. Eskisini
+kaldırman gerekmez. Uygulama yeni sürüm olup olmadığını kendisi denetlemez.
+
+**Sürüm 1.1'den geçiş:** Önce 1.1'i tepsi menüsünden kapat, sonra kurulumu
+çalıştır. Tepsiden kapatılan 1.1 fanı sabit bir devirde bırakır (varsayılan 1000 rpm).
+Açık kalırsa kurulum onu zorla kapatır ve fan son devrinde kalır. İki durumda da
+fan, 2.0 açılana kadar sıcaklığa tepki vermez. **Bu yüzden kurulum biter bitmez
+2.0'ı aç.** Ayarların ve profillerin ilk açılışta
+taşınır; eski ayar dosyası `ayarlar_v1.json` olarak saklanır. Eski exe, kurulum
+klasöründe `CoreXV2Fan_v1.exe.bak` adıyla durur. Kurulum yarıda hata verirse eski
+exe'yi yerine koymaya çalışır ve sonucu söyler. LibreHardwareMonitor artık gerekmez.
+
+### Razer Synapse ile birlikte kullanmak
+
+Synapse'i hiç kullanmıyorsan kapat ve Windows ile başlamasını engelle.
+
+Synapse'i fare, klavye gibi başka cihazlar için kullanıyorsan açık kalabilir.
+Synapse, kutu bağlıyken Core X V2 bölümünü kaldırmana izin vermez; fanı
+yönetmesini şöyle bıraktırırsın:
+
+1. Synapse'te **Core X V2** cihazını aç.
+2. **Fan Control** bölümünde **Auto (Default)** seç.
+
+Bu ayarda Synapse'in fana yazmadığını, sadece okuduğunu gördük. Synapse
+açıkken fan yine de başka bir devre giderse uygulama önce kendi devrini bir kez
+yeniden uygular. Çakışma sürerse fana yazmayı bırakır ve bunu pencerede söyler.
+Synapse'i düzelttikten sonra **Tekrar dene**'ye bas ya da Synapse'i kapat.
+
+### Bilmen iyi olur
+
+- Uygulama kasa sıcaklığını kutuya bağlanınca ve sonra 30 saniyede bir sorar; kutu
+  değişiklikleri kendisi de bildirir. Kutu soruya cevap vermezse ilk değerin
+  gelmesi birkaç dakika sürebilir. O sırada GPU okunabiliyorsa GPU
+  eğrisi kullanılır; okunamıyorsa fan Ayarlar > Fan > **Sıcaklık yokken devir**
+  değerinde döner (varsayılan 1000 rpm).
+- Kutu bir süre fan komutlarını kabul etmezse (örneğin uykudan sonra) uygulama
+  bunu pencerede söyler ve kabul edilene kadar denemeyi sürdürür.
+- Uygulama kapanınca fan, varsayılan olarak kutunun kendi yönetimine (Auto)
+  bırakılır. Bunu Ayarlar > Fan'dan değiştirebilirsin.
+- Bu sadece uygulama normal kapandığında olur. Uygulama çökerse ya da Görev
+  Yöneticisi'nden sonlandırılırsa fan elle yönetimde ve son devrinde kalır;
+  sıcaklık artsa da hızlanmaz. Uygulamayı yeniden aç.
+
+### Ayarlar nerede?
+
+`%APPDATA%\CoreXV2Fan` klasöründe:
+
+- `ayarlar.json`: ayarlar ve profiller
+- `gunluk.txt`: günlük; sorun bildirirken işe yarar
+
+### Kaldırma
+
+1. Uygulamayı tepsi menüsündeki **Çıkış** ile kapat. Böylece fan, seçtiğin
+   kapanış ayarına göre bırakılır.
+2. Windows **Ayarlar > Uygulamalar > Yüklü uygulamalar > CoreXV2Fan > Kaldır**.
+
+Kaldırma, uygulamayı, "Windows açılınca başlat" kaydını ve varsa 1.1'in yedeğini
+(`CoreXV2Fan_v1.exe.bak`) siler. 1.1'e dönmek istersen o dosyayı önce başka bir
+yere kopyala. Ayarların
+`%APPDATA%\CoreXV2Fan` klasöründe kalır; onları da istemiyorsan klasörü kendin
+sil. Kaldırma penceresindeki "Uygulama verilerini sil" kutusu bu klasörü değil,
+sadece pencerenin önbelleğini siler.
+
+Taşınabilir sürümde önce "Windows açılınca başlat"ı kapat, uygulamadan çık, sonra
+klasörünü sil.
+
+### Kaynaktan derleme
+
+Gerekenler: Windows 11 x64, [Rust](https://rustup.rs) (stable, MSVC) ve
+Visual Studio Build Tools ("C++ ile masaüstü geliştirme"). Node gerekmez.
+
+```powershell
+cargo install tauri-cli --version "^2" --locked
+cargo test --workspace
+cargo tauri build
+```
+
+- Kurulum dosyası: `target\release\bundle\nsis\CoreXV2Fan_2.0.0_x64-setup.exe`
+- Yayın paketlerini (kurulum dosyası ve taşınabilir zip) tek komutla üretmek için:
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File araclar\paketle.ps1
+  ```
+
+  Betik, bilgisayarının klasör yollarını exe'den temizler. Düz `cargo tauri build`
+  çıktısında bu yollar, Windows kullanıcı adınla birlikte kalır.
+
+İlk derleme, kurulum dosyasını üreten NSIS'i indirir.
+
+Kutunun USB komutları [docs/PROTOCOL.md](docs/PROTOCOL.md) dosyasında (İngilizce).
+Koddaki adlar ve açıklamalar şimdilik Türkçe.
+
+### İmza politikası (Code signing policy)
+
+Dosyalar henüz imzalı değil. Kimin neyi, nasıl imzalayacağı ve gizlilik bilgisi:
+[Code signing policy](docs/CODE_SIGNING_POLICY.md#türkçe).
+
+### Lisans
+
+Uygulama [MIT](LICENSE) lisanslıdır. Arka plan desenleri Pattern Monster (MIT),
+yazı tipi Saira (SIL OFL 1.1). Tam liste: [THIRD_PARTY.md](THIRD_PARTY.md);
+lisans metinleri: [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).

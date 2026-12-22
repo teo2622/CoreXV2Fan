@@ -3,7 +3,7 @@ USBPcap ile alinmis .pcapng dosyasindaki Razer (Core X V2) trafigini cozer.
 Wireshark/tshark gerektirmez.
 
 Kullanim:
-    py araclar\\pcap_coz.py yakalamalar\\3_kasa_sicakligi_41_40.pcapng
+    py araclar\\pcap_coz.py captures\\3_case_temperature_41_40.pcapng
     py araclar\\pcap_coz.py dosya.pcapng --hepsi     (tekrar eden 0x0D/0x81 okumalarini da goster)
 
 Cikti: her USB cihazi (bus.adres) icin Razer 90 baytlik feature report'lar

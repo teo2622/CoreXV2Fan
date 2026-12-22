@@ -9,7 +9,7 @@ those of the Rust standard library, are in `THIRD_PARTY_LICENSES.txt`. Bu dosya
 
 ## Pattern Monster (background patterns / arka plan desenleri)
 
-- Used in / kullanıldığı yer: `ui/desenler.json`, `tasarim/desenler.json`
+- Used in / kullanıldığı yer: `ui/desenler.json`
 - Source / kaynak: <https://pattern.monster>,
   <https://github.com/catchspider2002/svelte-svg-patterns>
 - License / lisans: MIT

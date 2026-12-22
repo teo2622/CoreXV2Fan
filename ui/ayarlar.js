@@ -1,5 +1,5 @@
 // Ayarlar diyalogu (7 bolum), ilk acilis sihirbazi (3 adim), Gorunum (hazir/ozel tema,
-// desen, kendi resmi, tema ice/disa aktarma). Onayli prototipten (tasarim/tema_onizleme.html).
+// desen, kendi resmi, tema ice/disa aktarma).
 //
 // uygulama.js'e bagimli degildir (dongusel ice aktarma yok): gereken islevler
 // `ayarlarKur(baglam)` ile verilir.

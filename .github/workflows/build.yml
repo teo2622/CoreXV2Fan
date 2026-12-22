@@ -1,0 +1,61 @@
+# Builds the installer and the portable zip from source on a GitHub-hosted machine.
+#
+# Manually: Actions > Build packages > Run workflow. Also runs when a tag such as v2.0.1 is pushed.
+# The output is unsigned and is not published automatically.
+name: Build packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # When the Rust version changes, THIRD_PARTY_LICENSES.txt has to be generated again.
+  RUST_VERSION: "1.100.1"
+  TAURI_CLI_VERSION: "2.13.1"
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the app version
+        if: github.ref_type == 'tag'
+        run: |
+          $version = (Get-Content src-tauri\tauri.conf.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "Tag $env:GITHUB_REF_NAME, app version $version" }
+
+      - name: Install Rust and the Tauri CLI
+        run: |
+          rustup toolchain install $env:RUST_VERSION --profile minimal
+          if ($LASTEXITCODE -ne 0) { throw "Could not install Rust" }
+          rustup default $env:RUST_VERSION
+          if ($LASTEXITCODE -ne 0) { throw "Could not select Rust" }
+          cargo install tauri-cli --version $env:TAURI_CLI_VERSION --locked
+          if ($LASTEXITCODE -ne 0) { throw "Could not install tauri-cli" }
+
+      - name: Test and package
+        run: .\araclar\paketle.ps1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CoreXV2Fan-unsigned
+          path: |
+            target/release/bundle/nsis/*-setup.exe
+            dist/*_portable.zip
+          if-no-files-found: error
+          retention-days: 14
