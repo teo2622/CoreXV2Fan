@@ -1,116 +1,116 @@
-//! Core X V2 Fan: tepside calisan kabuk. Tek kopya, servis, tepsi, pencere, Windows olaylari.
+//! Core X V2 Fan: the shell that runs in the tray. Single instance, service, tray, window, Windows events.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod gunluk;
-mod kabuk;
-mod kisayol;
-mod komutlar;
-mod metin;
-mod simge;
-mod tepsi;
-mod windows_olaylar;
+mod log_file;
+mod shell;
+mod shortcut;
+mod commands;
+mod text;
+mod icon;
+mod tray;
+mod windows_events;
 
-use cekirdek::ayarlar::ayar_yolu;
-use cekirdek::servis::servis_baslat;
+use corexv2fan_core::settings::settings_path;
+use corexv2fan_core::service::start_service;
 use tauri::{Manager, RunEvent};
 
-/// Bu bayrakla acilinca pencere acilmaz (Windows ile baslatma).
-const TEPSI_BAYRAGI: &str = "--tepsi";
+/// With this flag no window is opened at startup (start with Windows).
+const TRAY_FLAG: &str = "--tepsi";
 
-fn tepsi_bayragi_var<S: AsRef<str>>(argumanlar: &[S]) -> bool {
-    argumanlar.iter().skip(1).any(|a| a.as_ref() == TEPSI_BAYRAGI)
+fn has_tray_flag<S: AsRef<str>>(arguments: &[S]) -> bool {
+    arguments.iter().skip(1).any(|a| a.as_ref() == TRAY_FLAG)
 }
 
-/// Acilista pencere acilsin mi? `--tepsi` ile (Windows acilisinda) baslatilinca pencere sadece
-/// "tepside baslat" ayari aciksa gizli kalir.
-fn pencere_acilsin(tepsi_bayragi: bool, tepside_baslat: bool) -> bool {
-    !tepsi_bayragi || !tepside_baslat
+/// Should the window open at startup? With `--tepsi` (at Windows startup) it stays hidden only
+/// if "start in the tray" is on.
+fn should_open_window(tray_flag: bool, start_in_tray: bool) -> bool {
+    !tray_flag || !start_in_tray
 }
 
 fn main() {
-    let argumanlar: Vec<String> = std::env::args().collect();
-    let tepside = tepsi_bayragi_var(&argumanlar);
-    let yol = ayar_yolu();
-    let gunluk_yolu = yol.with_file_name("gunluk.txt");
-    let kurulum_yolu = yol.clone();
-    // Kurulum hatasinda (build Err) gunluk henuz kurulmamis olabilir.
-    let hata_gunlugu = gunluk_yolu.clone();
+    let arguments: Vec<String> = std::env::args().collect();
+    let in_tray = has_tray_flag(&arguments);
+    let path = settings_path();
+    let log_path = path.with_file_name("gunluk.txt");
+    let install_path = path.clone();
+    // On a setup error (build Err) the log may not be installed yet.
+    let error_log = log_path.clone();
 
-    let uygulama = tauri::Builder::default()
-        // Ilk eklenti olmali: ikinci 2.0 kopyasi burada yakalanir ve kapanir.
-        .plugin(tauri_plugin_single_instance::init(|app, argumanlar, _dizin| {
-            log::info!("ikinci acilis yakalandi");
-            if !tepsi_bayragi_var(&argumanlar) {
-                kabuk::pencere_ac(app);
+    let application = tauri::Builder::default()
+        // Must be the first plugin: a second 2.0 instance is caught here and closes.
+        .plugin(tauri_plugin_single_instance::init(|app, arguments, _dir| {
+            log::info!("second start caught");
+            if !has_tray_flag(&arguments) {
+                shell::open_window(app);
             }
         }))
         .plugin(tauri_plugin_notification::init())
-        // Disa aktarma kayit penceresi Rust'tan acilir; arayuze dialog izni verilmez.
+        // The export save dialog is opened from Rust; the UI gets no dialog permission.
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
-            komutlar::durum_al,
-            komutlar::ayarlar_al,
-            komutlar::ayarlar_kaydet,
-            komutlar::profil_sec,
-            komutlar::profil_disa,
-            komutlar::profil_ice,
-            komutlar::profil_disa_kaydet,
-            komutlar::tema_disa_kaydet,
-            komutlar::isik_onizle,
-            komutlar::tekrar_dene,
-            komutlar::uygulamayi_kapat,
+            commands::get_status,
+            commands::get_settings,
+            commands::save_settings,
+            commands::select_profile,
+            commands::export_profile,
+            commands::import_profile,
+            commands::export_profile_to_file,
+            commands::export_theme_to_file,
+            commands::preview_light,
+            commands::try_again,
+            commands::quit_app,
         ])
         .setup(move |app| {
-            // Gunluk tek kopya eklentisi karar verdikten sonra baslar: kapanan ikinci kopya yazmaz.
-            gunluk::kur(gunluk_yolu);
-            log::info!("CoreXV2Fan {} basliyor{}", env!("CARGO_PKG_VERSION"), if tepside { " (tepside)" } else { "" });
-            // Eklenti yakalamadigi halde mutex alinamiyorsa onu 1.1 tutuyor.
-            let Some(tek_kopya) = windows_olaylar::mutex_al() else {
-                log::warn!("tek kopya mutex'i baska bir surecte: 1.1 calisiyor, cikiliyor");
-                windows_olaylar::uyari_kutusu(metin::UYGULAMA_ADI, metin::eski_surum(metin::Dil::sistem()));
+            // The log starts after the single instance plugin has decided: a second instance that closes writes nothing.
+            log_file::setup(log_path);
+            log::info!("CoreXV2Fan {} starting{}", env!("CARGO_PKG_VERSION"), if in_tray { " (in tray)" } else { "" });
+            // If the mutex can't be acquired although the plugin caught nothing, 1.1 is holding it.
+            let Some(single_instance) = windows_events::acquire_mutex() else {
+                log::warn!("another process holds the single instance mutex: 1.1 is running, exiting");
+                windows_events::warning_box(text::APP_NAME, text::old_version(text::Lang::system()));
                 log::logger().flush();
                 std::process::exit(1);
             };
-            let gpu = cekirdek::gpu::gpu_bul();
-            let servis_yolu = kurulum_yolu.clone();
-            // servis_baslat tokio::spawn kullanir: Tauri'nin calisma zamaninin icinde cagrilir.
+            let gpu = corexv2fan_core::gpu::find_gpus();
+            let service_path = install_path.clone();
+            // start_service uses tokio::spawn: it is called inside Tauri's runtime.
             let t = tauri::async_runtime::block_on(async move {
-                servis_baslat(servis_yolu, Box::new(cekirdek::hid_gercek::kutuyu_ac), gpu)
+                start_service(service_path, Box::new(corexv2fan_core::hid::open_enclosure), gpu)
             });
-            windows_olaylar::olaylari_dinle(t.istek.clone(), t.durum.clone());
-            windows_olaylar::synapse_izle(t.istek.clone());
-            kabuk::bildirimleri_dinle(app.handle().clone(), t.bildirim.subscribe());
-            app.manage(kabuk::Kabuk::yeni(t, kurulum_yolu, tek_kopya));
-            if let Err(e) = tepsi::kur(app.handle()) {
-                // Tepsi yoksa uygulama gorunmez ve kapatilamaz: kutuyu birakip temiz cik.
-                log::error!("tepsi simgesi kurulamadi: {e}");
-                kabuk::kurulumda_kapat(app.handle());
+            windows_events::listen_events(t.request.clone(), t.status.clone());
+            windows_events::watch_synapse(t.request.clone());
+            shell::listen_notifications(app.handle().clone(), t.notification.subscribe());
+            app.manage(shell::Shell::new(t, install_path, single_instance));
+            if let Err(e) = tray::setup(app.handle()) {
+                // Without the tray the app would be invisible and could not be closed: release the enclosure and exit cleanly.
+                log::error!("could not create the tray icon: {e}");
+                shell::close_during_setup(app.handle());
                 log::logger().flush();
                 std::process::exit(1);
             }
-            let ayarlar = app.state::<kabuk::Kabuk>().ayarlar();
-            kabuk::baslatma_kaydini_onar(&ayarlar);
-            if pencere_acilsin(tepside, ayarlar.tepside_baslat) {
-                kabuk::pencere_ac(app.handle());
+            let settings = app.state::<shell::Shell>().settings();
+            shell::repair_autostart_entry(&settings);
+            if should_open_window(in_tray, settings.start_in_tray) {
+                shell::open_window(app.handle());
             }
             Ok(())
         })
         .build(tauri::generate_context!());
-    let uygulama = match uygulama {
+    let application = match application {
         Ok(u) => u,
         Err(e) => {
-            gunluk::kur(hata_gunlugu);
-            log::error!("uygulama baslatilamadi: {e}");
+            log_file::setup(error_log);
+            log::error!("could not start the app: {e}");
             log::logger().flush();
             std::process::exit(1);
         }
     };
-    uygulama.run(|app, olay| match olay {
-        // Son pencere kapaninca uygulama tepside kalir; sadece `cikis_baslat` (kod 0) kapatir.
+    application.run(|app, event| match event {
+        // When the last window closes the app stays in the tray; only `begin_exit` (code 0) closes it.
         RunEvent::ExitRequested { code: None, api, .. } => api.prevent_exit(),
         RunEvent::Exit => {
-            kabuk::son_birakma(app);
+            shell::final_release(app);
             log::logger().flush();
         }
         _ => {}
@@ -118,21 +118,21 @@ fn main() {
 }
 
 #[cfg(test)]
-mod testler {
+mod tests {
     use super::*;
 
     #[test]
-    fn tepsi_bayragi() {
-        assert!(tepsi_bayragi_var(&["CoreXV2Fan.exe", "--tepsi"]));
-        assert!(!tepsi_bayragi_var(&["CoreXV2Fan.exe"]));
-        assert!(!tepsi_bayragi_var(&["--tepsi"]), "ilk arguman exe yoludur");
+    fn tray_flag() {
+        assert!(has_tray_flag(&["CoreXV2Fan.exe", "--tepsi"]));
+        assert!(!has_tray_flag(&["CoreXV2Fan.exe"]));
+        assert!(!has_tray_flag(&["--tepsi"]), "the first argument is the exe path");
     }
 
     #[test]
-    fn tepside_baslat_kapaliysa_pencere_acilir() {
-        assert!(!pencere_acilsin(true, true));
-        assert!(pencere_acilsin(true, false));
-        assert!(pencere_acilsin(false, true), "kullanici elle acti");
-        assert!(pencere_acilsin(false, false));
+    fn window_opens_when_start_in_tray_is_off() {
+        assert!(!should_open_window(true, true));
+        assert!(should_open_window(true, false));
+        assert!(should_open_window(false, true), "the user opened it by hand");
+        assert!(should_open_window(false, false));
     }
 }

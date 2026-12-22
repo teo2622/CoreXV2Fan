@@ -1,0 +1,191 @@
+/* Core X V2 Fan: main window. */
+
+@font-face {
+  font-family: "Saira";
+  src: url("fonts/Saira-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+
+:root {
+  --headingfont: "Saira", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  /* Classic theme; applyTheme() changes these */
+  --background: #232326; --surface: #18181a; --surface2: #2c2c30; --text: #ececec; --muted: #9b9ba1;
+  --accent: #4fd15a; --accentText: #0b2a0f; --line: #36363b; --warning: #e8b339; --error: #e5484d;
+  color-scheme: dark; /* applyTheme() sets light on a light background */
+  scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent;
+}
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100% }
+body { background: var(--background); color: var(--text); font: 14px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; overflow: hidden }
+.number, .heading { font-family: var(--headingfont); font-variant-numeric: tabular-nums }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.button { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--text) }
+.button:hover { background: color-mix(in srgb, var(--text) 8%, transparent) }
+.button[aria-disabled="true"] { opacity: .5; cursor: default }
+.reading.main b { font-size: 20px }
+.reading.secondary b { font-size: 14px; color: var(--muted) }
+.reading.secondary .bar { height: 2px }
+.tag { font-style: normal; font-size: 11px; padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--warning) 30%, transparent); color: var(--text); margin-left: 4px }
+.tag.hot { background: color-mix(in srgb, var(--error) 35%, transparent) }
+.enclosure-button { display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 8px; padding: 4px 10px }
+.enclosure-button small { font-size: 12px; color: var(--muted) }
+.stage-top { display: flex; align-items: center; gap: 28px }
+.fan-box { position: relative; width: 104px; height: 104px }
+.fan-box svg { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* application window */
+.window { width: 100%; height: 100vh; overflow: hidden; background: var(--background); color: var(--text); display: flex; flex-direction: column; position: relative }
+.pattern { position: absolute; inset: 0; pointer-events: none }
+.top { position: relative; display: flex; align-items: center; gap: 14px; padding: 0 16px; height: 46px; flex: none; background: var(--surface) }
+.top .name { font-family: var(--headingfont); font-weight: 600; font-stretch: 112%; letter-spacing: .02em }
+.status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent) }
+.status.disconnected i { background: var(--error) }
+.tabs { display: flex; gap: 4px; margin-left: auto; margin-right: auto }
+.tab { padding: 6px 16px; border-radius: 999px; color: var(--muted); cursor: pointer }
+.tab.selected { background: var(--accent); color: var(--accentText) }
+.icon-button { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; color: var(--muted) }
+.readings { position: relative; display: flex; justify-content: center; flex: none; background: color-mix(in srgb, var(--surface) 85%, transparent); border-bottom: 1px solid var(--line); padding: 10px 0 }
+.group { display: flex; gap: 18px; padding: 0 18px; border-right: 1px solid var(--line) } .group:last-child { border: 0 }
+.reading { text-align: center; min-width: 56px } .reading small { display: block; color: var(--muted); font-size: 12px }
+.reading b { font-weight: 500; font-size: 17px }
+.reading .bar { height: 3px; border-radius: 2px; background: var(--line); margin-top: 5px; overflow: hidden }
+.reading .bar i { display: block; height: 100%; width: 0; background: var(--accent) }
+.reading .bar i.warm { background: var(--warning) }
+.reading .bar i.hot { background: var(--error) }
+.stage { position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; padding: 14px 16px 16px; gap: 12px }
+.enclosure { height: 120px }
+.card { width: 100%; background: var(--surface); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--line) }
+.card h3 { margin: 0; font-family: var(--headingfont); font-weight: 500; font-size: 15px; color: var(--accent) }
+.row { display: flex; align-items: center; gap: 10px }
+.row.gap10 { margin-bottom: 10px } .row.gap6 { margin-bottom: 6px }
+.spacer { flex: 1 }
+.segment { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; font-size: 13px }
+.segment button { padding: 3px 12px; border-radius: 999px; color: var(--muted) }
+.segment .selected { background: var(--accent); color: var(--accentText) }
+.number-input { width: 84px; background: var(--background); border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 5px 8px; font: inherit; font-variant-numeric: tabular-nums }
+select.number-input { width: auto }
+.hidden { display: none !important }
+
+/* curve editor */
+.curve { display: block; user-select: none; -webkit-user-select: none }
+.curve .point { cursor: grab; touch-action: none; outline: none }
+.curve .point:active { cursor: grabbing }
+.curve .point:focus-visible .dot { stroke: var(--text); stroke-width: 3 }
+.curve .back-curve { cursor: pointer; pointer-events: stroke }
+.curve-bottom { margin-top: 2px; font-size: 12px; color: var(--muted); min-height: 24px }
+.legend { display: flex; gap: 2px }
+.legend button { display: flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; color: var(--muted); font-size: 12px }
+.legend button:hover { color: var(--text) }
+.legend i { width: 16px; height: 0; border-top: 2px dashed var(--muted) }
+.legend .selected { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent) }
+.legend .selected i { border-top: 3px solid var(--accent) }
+.unsaved { color: var(--warning); font-weight: 600 }
+
+/* status banners */
+.banners { position: relative; flex: none }
+.banner { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 13px; background: color-mix(in srgb, var(--warning) 16%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--warning) 45%, transparent) }
+.banner.info { background: var(--surface); border-bottom-color: var(--line); color: var(--muted) }
+.banner.error { background: color-mix(in srgb, var(--error) 18%, var(--surface)); border-bottom-color: color-mix(in srgb, var(--error) 50%, transparent) }
+.banner b { font-weight: 600 } .banner span { flex: 1 }
+.banner .button { white-space: nowrap }
+.target { display: block; font-size: 11px; color: var(--muted); margin-top: 1px }
+
+/* light card */
+.light-grid { display: grid; grid-template-columns: 150px 1fr 56px; gap: 12px 14px; align-items: center; font-size: 14px; margin-top: 12px }
+.light-grid input[type=range] { width: 100%; accent-color: var(--accent) }
+.light-grid .segment { justify-self: start }
+.small-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 14px 0 0 }
+.check { display: flex; align-items: center; gap: 8px }
+.check input { accent-color: var(--accent); width: 16px; height: 16px }
+
+/* profile row: new profile name */
+.row.gap10 { flex-wrap: wrap }
+#profiles { flex-wrap: wrap; border-radius: 16px }
+.transfer { display: flex; gap: 10px; margin-left: auto }
+.new-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.name-input { width: 170px }
+.field-error { color: var(--error); font-size: 12px }
+.field-error:empty { display: none }
+.new-profile .field-error { flex-basis: 100% }
+.window.dragging::after { content: ""; position: absolute; inset: 4px; border: 2px dashed var(--accent); border-radius: 10px; pointer-events: none; z-index: 9 }
+
+/* layer (settings, wizard) */
+.layer { position: absolute; inset: 0; background: rgb(0 0 0 / .55); display: grid; place-items: center; z-index: 5 }
+.dialog { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); box-shadow: 0 20px 50px rgb(0 0 0 / .5) }
+.settings { width: min(700px, calc(100vw - 24px)); height: min(520px, calc(100vh - 24px)); display: grid; grid-template-columns: 170px 1fr; overflow: hidden }
+.settings-nav { background: var(--background); padding: 14px 8px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line) }
+.settings-nav h2 { font-family: var(--headingfont); font-weight: 500; font-size: 17px; margin: 2px 10px 10px }
+.settings-nav button { text-align: left; padding: 7px 10px; border-radius: 6px; color: var(--muted); font-size: 14px }
+.settings-nav button[aria-current=true] { background: var(--surface); color: var(--text); box-shadow: inset 3px 0 0 var(--accent) }
+.settings-body { padding: 18px 22px; overflow: auto; position: relative }
+.settings-body h3 { font-family: var(--headingfont); font-weight: 500; font-size: 17px; margin: 0 0 4px }
+.settings-body h4 { font-weight: 500; font-size: 13px; color: var(--muted); margin: 16px 0 8px }
+.settings-body .description { color: var(--muted); font-size: 13px; margin: 0 0 14px }
+.settings-body fieldset { border: 0; padding: 0; margin: 0 0 16px }
+.settings-body fieldset.top14 { margin-top: 14px }
+.settings-body legend { font-size: 13px; color: var(--muted); margin-bottom: 8px; padding: 0 }
+.option { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer }
+.option input[type=radio] { accent-color: var(--accent); margin-top: 3px }
+.option small { display: block; color: var(--muted); font-size: 12px }
+.option:has(input[type=radio]:checked) { border-color: var(--accent) }
+.option:has(input[type=radio]:disabled) { cursor: default; opacity: .6 }
+.option .number-input { padding: 2px 6px; width: 76px }
+.field-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px }
+.field-row label { min-width: 150px }
+.field-row .check.wide { min-width: 220px }
+.number-input:disabled { opacity: .55 }
+.check.gap10 { margin: 10px 0 }
+.small { font-size: 12px; color: var(--muted); margin: 2px 0 0 }
+.close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 6px; color: var(--muted); font-size: 18px }
+.sensors { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px }
+.sensors td { padding: 7px 4px; border-bottom: 1px solid var(--line) } .sensors td:last-child { text-align: right }
+.sensors .none { color: var(--muted); font-family: inherit; font-size: 12px }
+.warning-box { border: 1px solid color-mix(in srgb, var(--warning) 50%, transparent); background: color-mix(in srgb, var(--warning) 12%, transparent); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 12px }
+.warning-box.note-box { border-color: var(--line); background: none }
+
+/* appearance section (the right panel of the prototype; colors come from the theme) */
+.mode { display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; margin: 10px 0 }
+.mode button { flex: 1; color: var(--muted); padding: 6px; border-radius: 6px }
+.mode button.selected { background: color-mix(in srgb, var(--text) 12%, var(--surface)); color: var(--text) }
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.preset { border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--background); text-align: left; color: var(--text) }
+.preset.selected { border-color: var(--accent) }
+.preset .preview { height: 62px; position: relative }
+.preset .preview span { position: absolute; left: 8px }
+.preset .name { padding: 6px 8px; font-size: 13px; display: flex; justify-content: space-between }
+.preset .name small { color: var(--muted) }
+.field { display: grid; grid-template-columns: 110px 1fr 44px; gap: 8px; align-items: center; margin: 6px 0; font-size: 13px; color: var(--text) }
+.field input[type=range] { width: 100%; accent-color: var(--accent) }
+.colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+.colors label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; align-items: center }
+input[type=color] { width: 42px; height: 28px; border: 1px solid var(--line); border-radius: 6px; background: none; padding: 1px; cursor: pointer }
+.patterns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px }
+.swatch { height: 44px; border-radius: 6px; border: 2px solid transparent; background-color: #222 }
+.swatch.selected { border-color: var(--accent) }
+.swatch.none { display: grid; place-items: center; color: #aaa; font-size: 11px }
+.swatch.image { background-size: cover; background-position: center }
+.buttons { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap }
+.note { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5 }
+.segment.inline { display: inline-flex }
+
+/* wizard */
+.wizard { width: min(460px, calc(100vw - 24px)); padding: 22px 24px }
+.steps { display: flex; gap: 6px; margin-bottom: 16px } .steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--line) } .steps i.done { background: var(--accent) }
+.wizard h3 { font-family: var(--headingfont); font-weight: 500; font-size: 19px; margin: 0 0 6px }
+.wizard p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px }
+.wizard-bar { display: flex; justify-content: space-between; margin-top: 18px }
+.primary { background: var(--accent); color: var(--accentText); border-radius: 6px; padding: 7px 16px; font-weight: 600; font-size: 14px }
+
+/* logo breathing: stops when reduced motion is on */
+@keyframes breath { 50% { opacity: .25 } }
+.breath.breathing { animation: breath 3s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .breath.breathing { animation: none !important } }
+.settings-banner { margin-right: 36px }
+.settings-banner:empty { display: none }
+.settings-banner .banner { border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--line) }
+/* the contrast warning stays readable whatever colors the user chose */
+#contrast { background: #2b2410; color: #f5e3a8; border-color: #e8b339 }

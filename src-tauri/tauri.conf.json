@@ -41,7 +41,7 @@
         "installMode": "currentUser",
         "installerIcon": "icons/icon.ico",
         "languages": ["English", "Turkish"],
-        "installerHooks": "windows/kurulum_kancalari.nsh"
+        "installerHooks": "windows/installer_hooks.nsh"
       }
     }
   }

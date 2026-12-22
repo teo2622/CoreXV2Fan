@@ -2,7 +2,7 @@
 name = "corexv2fan"
 version = "2.0.0"
 edition = "2024"
-description = "Core X V2 fan ve isik denetimi"
+description = "Fan and light control for the Core X V2"
 license = "MIT"
 
 [[bin]]
@@ -13,7 +13,7 @@ path = "src/main.rs"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-cekirdek = { path = "../cekirdek" }
+corexv2fan-core = { path = "../core" }
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "2"
 tauri-plugin-notification = "2"
