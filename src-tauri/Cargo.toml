@@ -1,6 +1,6 @@
 [package]
 name = "corexv2fan"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 description = "Fan and light control for the Core X V2"
 license = "MIT"

@@ -192,7 +192,7 @@
 
   "language.description": "Default: the Windows language.",
 
-  "about.version": "Core X V2 Fan 2.0.0 · MIT licence",
+  "about.version": "Core X V2 Fan 2.0.1 · MIT licence",
   "about.trademark": "An unofficial tool, not affiliated with Razer. Razer and Synapse are trademarks of Razer Inc.",
   "about.network": "The app doesn't connect to the internet or send any data. Settings stay on this computer: %APPDATA%\\CoreXV2Fan",
   "about.third_party": "Third party: Pattern Monster patterns (MIT), Saira typeface (OFL).",

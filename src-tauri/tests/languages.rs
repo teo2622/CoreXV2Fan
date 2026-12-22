@@ -76,3 +76,18 @@ fn keys_used_in_ui_exist_in_dictionary() {
     let missing: Vec<_> = used.iter().filter(|k| !tr.contains_key(k.as_str())).collect();
     assert!(missing.is_empty(), "keys missing from lang/tr.json: {missing:?}");
 }
+
+/// The UI stores the theme under Turkish field names; a renamed field would lose the user's saved
+/// colors when a theme is exported or imported.
+#[test]
+fn stored_theme_fields_keep_their_names() {
+    let settings = read("settings.js");
+    let fields = settings.split_once("const THEME_FIELDS = ").unwrap().1.split_once(';').unwrap().0;
+    let fields: Vec<String> = serde_json::from_str(fields).unwrap();
+    assert_eq!(fields, ["hazir", "renkler", "desen", "desen_resmi", "desen_renk", "opak", "olcek", "aci"]);
+
+    let themes = read("themes.js");
+    let colors = themes.split_once("export const COLOR_FIELDS = {").unwrap().1.split_once('}').unwrap().0;
+    let colors: Vec<&str> = colors.split(',').filter_map(|x| x.split_once(':')).map(|(k, _)| k.trim()).collect();
+    assert_eq!(colors, ["zemin", "yuzey", "yazi", "soluk", "vurgu", "cizgi"]);
+}

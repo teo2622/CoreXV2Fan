@@ -192,7 +192,7 @@
 
   "language.description": "Varsayılan: Windows'un dili.",
 
-  "about.version": "Core X V2 Fan 2.0.0 · MIT lisansı",
+  "about.version": "Core X V2 Fan 2.0.1 · MIT lisansı",
   "about.trademark": "Razer ile ilgisi olmayan, resmi olmayan bir araçtır. Razer ve Synapse, Razer Inc.'in markalarıdır.",
   "about.network": "Uygulama internete bağlanmaz, veri göndermez. Ayarlar sadece bu bilgisayarda: %APPDATA%\\CoreXV2Fan",
   "about.third_party": "Üçüncü taraf: Pattern Monster desenleri (MIT), Saira yazı tipi (OFL).",

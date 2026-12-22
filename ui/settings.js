@@ -18,7 +18,7 @@ let app = null;
 export const IMAGE_LIMIT = 2 * 1024 * 1024; // own pattern image
 export const THEME_LIMIT = 3 * 1024 * 1024; // theme file (with an embedded image)
 const THEME_TYPE = "CoreXV2Fan-tema";
-const THEME_FIELDS = ["hazir", "colors", "desen", "desen_resmi", "desen_renk", "opak", "olcek", "aci"];
+const THEME_FIELDS = ["hazir", "renkler", "desen", "desen_resmi", "desen_renk", "opak", "olcek", "aci"];
 const COLOR = /^#[0-9a-f]{6}$/i;
 const COLOR_NAMES = ["zemin", "yuzey", "yazi", "soluk", "vurgu"];
 

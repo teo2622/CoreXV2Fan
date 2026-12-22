@@ -85,10 +85,10 @@ The values in the screenshots are examples.
 There are two ways; the files are in the **Releases** section of the project's
 GitHub page:
 
-- **Installer:** `CoreXV2Fan_2.0.0_x64-setup.exe`. It doesn't ask for
+- **Installer:** `CoreXV2Fan_2.0.1_x64-setup.exe`. It doesn't ask for
   administrator rights and installs to `%LOCALAPPDATA%\Programs\CoreXV2Fan`.
-- **Portable version:** `CoreXV2Fan_2.0.0_tasinabilir.zip` ("taşınabilir" is
-  Turkish for portable). Extract the zip to a permanent folder and run
+- **Portable version:** `CoreXV2Fan_2.0.1_portable.zip`. Extract the zip
+  to a permanent folder and run
   `CoreXV2Fan.exe` from it; nothing is installed. The other files are the license
   texts. It still keeps its settings in `%APPDATA%\CoreXV2Fan`. If you turn on
   "Start with Windows", the current location of the exe is saved; if you move the
@@ -186,7 +186,7 @@ cargo test --workspace
 cargo tauri build
 ```
 
-- Installer: `target\release\bundle\nsis\CoreXV2Fan_2.0.0_x64-setup.exe`
+- Installer: `target\release\bundle\nsis\CoreXV2Fan_2.0.1_x64-setup.exe`
 - To make the release packages (installer and portable zip) with one command:
 
   ```powershell
@@ -285,9 +285,9 @@ Görüntülerdeki değerler örnektir.
 
 İki yol var; dosyalar projenin GitHub sayfasındaki **Releases** bölümünde:
 
-- **Kurulum dosyası:** `CoreXV2Fan_2.0.0_x64-setup.exe`. Yönetici izni istemez,
+- **Kurulum dosyası:** `CoreXV2Fan_2.0.1_x64-setup.exe`. Yönetici izni istemez,
   `%LOCALAPPDATA%\Programs\CoreXV2Fan` klasörüne kurar.
-- **Taşınabilir sürüm:** `CoreXV2Fan_2.0.0_tasinabilir.zip`. Zip'i kalıcı bir
+- **Taşınabilir sürüm:** `CoreXV2Fan_2.0.1_portable.zip`. Zip'i kalıcı bir
   klasöre çıkar ve içindeki `CoreXV2Fan.exe`yi çalıştır; kurulum gerekmez. Diğer
   dosyalar lisans metinleridir. Ayarlarını yine `%APPDATA%\CoreXV2Fan` klasöründe
   tutar. "Windows açılınca başlat"ı açarsan exe'nin o anki yeri kaydedilir;
@@ -382,7 +382,7 @@ cargo test --workspace
 cargo tauri build
 ```
 
-- Kurulum dosyası: `target\release\bundle\nsis\CoreXV2Fan_2.0.0_x64-setup.exe`
+- Kurulum dosyası: `target\release\bundle\nsis\CoreXV2Fan_2.0.1_x64-setup.exe`
 - Yayın paketlerini (kurulum dosyası ve taşınabilir zip) tek komutla üretmek için:
 
   ```powershell
