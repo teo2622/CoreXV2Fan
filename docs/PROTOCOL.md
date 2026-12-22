@@ -93,7 +93,7 @@ removed.
 | `5_synapse_auto.pcapng` | fan mode, Auto and Manual |
 | `6_synapse_startup.pcapng` | Synapse starting after sleep, device mode |
 
-To decode one: `py araclar\pcap_coz.py captures\5_synapse_auto.pcapng` (the output is
+To decode one: `py tools\decode_pcap.py captures\5_synapse_auto.pcapng` (the output is
 in Turkish). In Wireshark, filter the requests with `usb.bmRequestType == 0x21`.
 
 Before you share a new capture, remove the packets of other devices: mouse, keyboard

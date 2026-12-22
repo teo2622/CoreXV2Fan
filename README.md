@@ -190,7 +190,7 @@ cargo tauri build
 - To make the release packages (installer and portable zip) with one command:
 
   ```powershell
-  powershell -ExecutionPolicy Bypass -File araclar\paketle.ps1
+  powershell -ExecutionPolicy Bypass -File tools\package.ps1
   ```
 
   The script removes your PC's folder paths from the exe. A plain `cargo tauri build`
@@ -198,8 +198,9 @@ cargo tauri build
 
 The first build downloads NSIS, which creates the installer.
 
-The enclosure's USB commands are in [docs/PROTOCOL.md](docs/PROTOCOL.md). Names and
-comments in the code are in Turkish for now.
+The enclosure's USB commands are in [docs/PROTOCOL.md](docs/PROTOCOL.md). The keys
+in the settings, profile and theme files are Turkish; they stay that way so that existing
+files keep working.
 
 ### Code signing policy
 
@@ -385,7 +386,7 @@ cargo tauri build
 - Yayın paketlerini (kurulum dosyası ve taşınabilir zip) tek komutla üretmek için:
 
   ```powershell
-  powershell -ExecutionPolicy Bypass -File araclar\paketle.ps1
+  powershell -ExecutionPolicy Bypass -File tools\package.ps1
   ```
 
   Betik, bilgisayarının klasör yollarını exe'den temizler. Düz `cargo tauri build`
@@ -394,7 +395,8 @@ cargo tauri build
 İlk derleme, kurulum dosyasını üreten NSIS'i indirir.
 
 Kutunun USB komutları [docs/PROTOCOL.md](docs/PROTOCOL.md) dosyasında (İngilizce).
-Koddaki adlar ve açıklamalar şimdilik Türkçe.
+Kod İngilizce; ayar, profil ve tema dosyalarındaki alan adları ise eski dosyalar
+çalışmaya devam etsin diye Türkçe kaldı.
 
 ### İmza politikası (Code signing policy)
 

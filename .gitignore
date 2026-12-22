@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 /target/
-ui/yazi/*.tmp
+ui/fonts/*.tmp
 /dist/*.exe
 /dist/*.zip

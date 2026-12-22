@@ -1,245 +1,245 @@
-; Core X V2 Fan - NSIS kurulum kancalari (tauri.conf.json > bundle.windows.nsis.installerHooks)
+; Core X V2 Fan - NSIS installer hooks (tauri.conf.json > bundle.windows.nsis.installerHooks)
 ;
-; Tauri'nin sablonuna gore yazildi: tauri-bundler 2.11.1 (tauri-cli 2.13.1),
-; src/bundle/windows/nsis/installer.nsi. Tauri guncellenince asagidaki varsayimlari
-; sablonda yeniden kontrol et.
+; Written for Tauri's template: tauri-bundler 2.11.1 (tauri-cli 2.13.1),
+; src/bundle/windows/nsis/installer.nsi. When Tauri is updated, check the assumptions below
+; against the template again.
 ;
-; Ne yapar:
-;  1. Varsayilan kurulum yeri: %LOCALAPPDATA%\Programs\CoreXV2Fan (sablonunki
-;     %LOCALAPPDATA%\CoreXV2Fan). /D= ile verilen ya da onceki kurulumun yeri degismez.
-;  2. Sablonun "once eskisini kaldir" sayfasini atlar; yeni surum her zaman ustune kurulur.
-;     Sayfa 1.1'in "CoreXV2Fan.exe --kaldir" komutunu, 2.x'te de Run kaydini silen
-;     uninstall.exe'yi calistirirdi.
-;  3. Kurulu olan 1.1 ise: kapatir, exe'sini CoreXV2Fan_v1.exe.bak yapar. Kurulum bundan
-;     sonra basarisiz olursa .bak yerine konur (.onInstFailed).
-;  4. 1.1'in kisayollarini ve (varsa) Run kaydini 2.0'a cevirir.
-;  5. Gercek kaldirmada .bak dosyasini ve uygulamanin tema renkli simgelerini de siler.
-;  6. Windows'a exe'nin degistigini bildirir; yoksa masaustu ve gorev cubugu onceki surumun
-;     simgesini onbellekten gostermeye devam eder.
+; What it does:
+;  1. Default install folder: %LOCALAPPDATA%\Programs\CoreXV2Fan (the template's is
+;     %LOCALAPPDATA%\CoreXV2Fan). A folder given with /D= or used by an earlier install stays.
+;  2. Skips the template's "uninstall the old one first" page; a new version is always installed
+;     over the old one. The page would run 1.1's "CoreXV2Fan.exe --kaldir" command and, with 2.x,
+;     the uninstall.exe that deletes the Run entry.
+;  3. If the installed version is 1.1: closes it and renames its exe to CoreXV2Fan_v1.exe.bak. If
+;     the installation fails after that, the .bak is put back (.onInstFailed).
+;  4. Points 1.1's shortcuts and its Run entry (if any) to 2.x.
+;  5. A real uninstall also deletes the .bak file and the app's theme-colored icons.
+;  6. Tells Windows that the exe has changed; otherwise the desktop and the taskbar keep showing
+;     the previous version's icon from the cache.
 ;
-; Yapmadigi: %APPDATA%\CoreXV2Fan (ayarlar, gunluk) hicbir yerde silinmez. Run kaydini
-; gercek kaldirmada sablon kendisi siler ("Section Uninstall", $UpdateMode <> 1).
+; What it does not do: %APPDATA%\CoreXV2Fan (settings, log) is never deleted. In a real uninstall
+; the template itself deletes the Run entry ("Section Uninstall", $UpdateMode <> 1).
 ;
-; Bu dosya sablonun basinda, "Var" ve "!define" satirlarindan once okunur. Bu yuzden
-; sablonun degiskenleri ($CmdLineInstallDir gibi) sadece makrolarin icinde kullanilabilir;
-; makrolar sonradan acilir.
+; This file is read at the top of the template, before its "Var" and "!define" lines. So the
+; template's variables (such as $CmdLineInstallDir) can only be used inside macros, which are
+; expanded later.
 
-; 1.1'in sabit kurulum yeri (KURULUM_DIZIN) ve 2.x'in varsayilani
-; (sadece deneme betikleri baska bir klasor verir)
-!ifndef COREX_DIZIN
-  !define COREX_DIZIN "$LOCALAPPDATA\Programs\CoreXV2Fan"
+; 1.1's fixed install folder and the default of 2.x
+; (only test scripts pass another folder)
+!ifndef COREX_DIR
+  !define COREX_DIR "$LOCALAPPDATA\Programs\CoreXV2Fan"
 !endif
-!define COREX_EXE "${COREX_DIZIN}\CoreXV2Fan.exe"
-!define COREX_YEDEK "CoreXV2Fan_v1.exe.bak"
-!define COREX_YEDEK_YOL "${COREX_DIZIN}\${COREX_YEDEK}"
-!define COREX_ESKI_KISAYOL "Core X V2 Fan.lnk"
-!define COREX_KAYIT "Software\Microsoft\Windows\CurrentVersion\Uninstall\CoreXV2Fan"
+!define COREX_EXE "${COREX_DIR}\CoreXV2Fan.exe"
+!define COREX_BACKUP "CoreXV2Fan_v1.exe.bak"
+!define COREX_BACKUP_PATH "${COREX_DIR}\${COREX_BACKUP}"
+!define COREX_OLD_SHORTCUT "Core X V2 Fan.lnk"
+!define COREX_UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\CoreXV2Fan"
 !define COREX_RUN "Software\Microsoft\Windows\CurrentVersion\Run"
 
-; .onGUIInit'in sonunda cagrilir: .onInit'ten sonra, ilk sayfadan once
-!define MUI_CUSTOMFUNCTION_GUIINIT CoreXPencereAcilirken
+; Called at the end of .onGUIInit: after .onInit, before the first page
+!define MUI_CUSTOMFUNCTION_GUIINIT CoreXOnWindowOpen
 
-Var CoreXEskiKayit ; kaldirma kaydi 1.1'in ise 1
-Var CoreXKayitKb   ; 1.1'in kayittaki boyutu (KB)
-Var CoreXExeTur    ; COREX_EXE: 0 yok, 1 surumu 2 ya da ustu, 2 surum bilgisi yok ya da eski
-Var CoreXGercek11  ; COREX_EXE'nin saglam bir 1.1 oldugu kesinse 1
-Var CoreXYedekHata ; 1.1 yedeklenemediyse 1
-Var CoreXGeriAl    ; kurulum basarisiz olursa .bak yerine konacaksa 1
-Var CoreXGeriSonuc ; 1 geri konuldu, 2 konulamadi, 0 yapilacak bir sey yoktu
-Var CoreXYol
-Var CoreXBoyut
-Var CoreXBoyut2
-Var CoreXSurumUst
-Var CoreXSurumAlt
+Var CoreXOldEntry       ; 1 if the uninstall entry is 1.1's
+Var CoreXEntryKb        ; size in 1.1's entry (KB)
+Var CoreXExeKind        ; COREX_EXE: 0 missing, 1 version 2 or later, 2 no version info or older
+Var CoreXIsReal11       ; 1 if COREX_EXE is certainly an intact 1.1
+Var CoreXBackupFailed   ; 1 if 1.1 could not be backed up
+Var CoreXRestore        ; 1 if the .bak should be put back when the installation fails
+Var CoreXRestoreResult  ; 1 put back, 2 could not, 0 nothing to do
+Var CoreXPath
+Var CoreXSize
+Var CoreXSize2
+Var CoreXVersionHigh
+Var CoreXVersionLow
 Var CoreXPid
-Var CoreXDosya
-Var CoreXMetin
-Var CoreXKonum
-Var CoreXParca
-Var CoreXBulundu
+Var CoreXFile
+Var CoreXText
+Var CoreXPos
+Var CoreXPart
+Var CoreXFound
 
-; oturum.json'daki ({"url": "...", "pid": 1234}) surec numarasini $CoreXPid'e yazar;
-; dosya yoksa ya da numara okunamazsa bos birakir.
-Function CoreXPidOku
+; Writes the process id in oturum.json ({"url": "...", "pid": 1234}), 1.1's session file, to
+; $CoreXPid; leaves it empty if the file is missing or the number cannot be read.
+Function CoreXReadPid
   StrCpy $CoreXPid ""
   ClearErrors
-  FileOpen $CoreXDosya "$APPDATA\CoreXV2Fan\oturum.json" r
-  IfErrors bitti
-  FileRead $CoreXDosya $CoreXMetin
-  FileClose $CoreXDosya
+  FileOpen $CoreXFile "$APPDATA\CoreXV2Fan\oturum.json" r
+  IfErrors done
+  FileRead $CoreXFile $CoreXText
+  FileClose $CoreXFile
 
-  StrCpy $CoreXKonum 0
-  ara:
-    StrCpy $CoreXParca $CoreXMetin 6 $CoreXKonum
-    StrCmp $CoreXParca "" bitti
-    StrCmp $CoreXParca '"pid":' bulundu
-    IntOp $CoreXKonum $CoreXKonum + 1
-    Goto ara
+  StrCpy $CoreXPos 0
+  search:
+    StrCpy $CoreXPart $CoreXText 6 $CoreXPos
+    StrCmp $CoreXPart "" done
+    StrCmp $CoreXPart '"pid":' found
+    IntOp $CoreXPos $CoreXPos + 1
+    Goto search
 
-  bulundu:
-  IntOp $CoreXKonum $CoreXKonum + 6
-  rakam:
-    StrCpy $CoreXParca $CoreXMetin 1 $CoreXKonum
-    IntOp $CoreXKonum $CoreXKonum + 1
-    StrCmp $CoreXParca " " rakam
-    StrCmp $CoreXParca "" bitti
-    ${StrLoc} $CoreXBulundu "0123456789" $CoreXParca ">"
-    StrCmp $CoreXBulundu "" bitti
-    StrCpy $CoreXPid "$CoreXPid$CoreXParca"
-    Goto rakam
+  found:
+  IntOp $CoreXPos $CoreXPos + 6
+  digit:
+    StrCpy $CoreXPart $CoreXText 1 $CoreXPos
+    IntOp $CoreXPos $CoreXPos + 1
+    StrCmp $CoreXPart " " digit
+    StrCmp $CoreXPart "" done
+    ${StrLoc} $CoreXFound "0123456789" $CoreXPart ">"
+    StrCmp $CoreXFound "" done
+    StrCpy $CoreXPid "$CoreXPid$CoreXPart"
+    Goto digit
 
-  bitti:
+  done:
   ClearErrors
 FunctionEnd
 
-; Yigindaki yolun bayt boyutunu $CoreXBoyut'a yazar; dosya yoksa ya da okunamazsa bos.
-Function CoreXBoyutOku
-  Pop $CoreXYol
-  StrCpy $CoreXBoyut ""
+; Writes the size in bytes of the path on the stack to $CoreXSize; empty if the file is missing or unreadable.
+Function CoreXReadSize
+  Pop $CoreXPath
+  StrCpy $CoreXSize ""
   ClearErrors
-  FileOpen $CoreXDosya $CoreXYol r
+  FileOpen $CoreXFile $CoreXPath r
   ${IfNot} ${Errors}
-    FileSeek $CoreXDosya 0 END $CoreXBoyut
-    FileClose $CoreXDosya
+    FileSeek $CoreXFile 0 END $CoreXSize
+    FileClose $CoreXFile
   ${EndIf}
   ClearErrors
 FunctionEnd
 
-; Kaldirma kaydi 1.1'in mi ("CoreXV2Fan.exe" --kaldir) ve 1.1 hangi boyutu yazmis?
-; (1.1 kurulumu, kayit_ekle: EstimatedSize = exe boyutu // 1024)
-Function CoreXKayitOku
-  StrCpy $CoreXEskiKayit 0
-  StrCpy $CoreXKayitKb ""
-  ReadRegStr $CoreXMetin HKCU "${COREX_KAYIT}" "UninstallString"
-  StrCpy $CoreXParca $CoreXMetin "" -8
-  ${If} $CoreXParca == "--kaldir"
-    StrCpy $CoreXEskiKayit 1
-    ReadRegDWORD $CoreXKayitKb HKCU "${COREX_KAYIT}" "EstimatedSize"
+; Does the uninstall entry belong to 1.1 ("CoreXV2Fan.exe" --kaldir), and which size did 1.1 write?
+; (1.1's installer: EstimatedSize = exe size // 1024)
+Function CoreXReadEntry
+  StrCpy $CoreXOldEntry 0
+  StrCpy $CoreXEntryKb ""
+  ReadRegStr $CoreXText HKCU "${COREX_UNINSTALL_KEY}" "UninstallString"
+  StrCpy $CoreXPart $CoreXText "" -8
+  ${If} $CoreXPart == "--kaldir"
+    StrCpy $CoreXOldEntry 1
+    ReadRegDWORD $CoreXEntryKb HKCU "${COREX_UNINSTALL_KEY}" "EstimatedSize"
   ${EndIf}
   ClearErrors
 FunctionEnd
 
-; COREX_EXE nedir? 1.1'in (PyInstaller) surum bilgisi yok, 2.x'inki 2.0.0.0 ve sonrasi.
-; Yarim kalmis bir kopyanin da surum bilgisi okunamaz; onu 1.1'den ayirmak icin boyut,
-; 1.1'in kendi kaydettigi boyutla karsilastirilir.
-Function CoreXExeBak
-  StrCpy $CoreXExeTur 0
-  StrCpy $CoreXGercek11 0
+; What is COREX_EXE? 1.1's (PyInstaller) has no version info, 2.x's is 2.0.0.0 or later.
+; A half-written copy has no readable version info either; to tell it from 1.1, the size is
+; compared with the one 1.1 recorded itself.
+Function CoreXCheckExe
+  StrCpy $CoreXExeKind 0
+  StrCpy $CoreXIsReal11 0
   ${If} ${FileExists} "${COREX_EXE}"
-    StrCpy $CoreXExeTur 2
+    StrCpy $CoreXExeKind 2
     ClearErrors
-    GetDLLVersion "${COREX_EXE}" $CoreXSurumUst $CoreXSurumAlt
+    GetDLLVersion "${COREX_EXE}" $CoreXVersionHigh $CoreXVersionLow
     ${IfNot} ${Errors}
-      IntOp $CoreXSurumUst $CoreXSurumUst >> 16
-      ${If} $CoreXSurumUst >= 2
-        StrCpy $CoreXExeTur 1
+      IntOp $CoreXVersionHigh $CoreXVersionHigh >> 16
+      ${If} $CoreXVersionHigh >= 2
+        StrCpy $CoreXExeKind 1
       ${EndIf}
     ${EndIf}
     ClearErrors
 
-    ${If} $CoreXExeTur = 2
-    ${AndIf} $CoreXEskiKayit = 1
+    ${If} $CoreXExeKind = 2
+    ${AndIf} $CoreXOldEntry = 1
       Push "${COREX_EXE}"
-      Call CoreXBoyutOku
-      ${If} $CoreXBoyut != ""
-        IntOp $CoreXBoyut $CoreXBoyut / 1024
-        ${If} $CoreXBoyut == $CoreXKayitKb
-          StrCpy $CoreXGercek11 1
+      Call CoreXReadSize
+      ${If} $CoreXSize != ""
+        IntOp $CoreXSize $CoreXSize / 1024
+        ${If} $CoreXSize == $CoreXEntryKb
+          StrCpy $CoreXIsReal11 1
         ${EndIf}
       ${EndIf}
     ${EndIf}
   ${EndIf}
 FunctionEnd
 
-; Yeni exe kopyalanmadan once 1.1'i .bak yapar. Var olan .bak ancak eldeki exe'nin saglam
-; bir 1.1 oldugu kesinse degistirilir; onceki bir deneme yarida kaldiysa saglam olan odur.
-Function CoreXYedekle
-  StrCpy $CoreXYedekHata 0
-  StrCpy $CoreXGeriAl 0
+; Renames 1.1 to .bak before the new exe is copied. An existing .bak is replaced only if the current
+; exe is certainly an intact 1.1; if an earlier attempt was interrupted, the .bak is the intact one.
+Function CoreXMakeBackup
+  StrCpy $CoreXBackupFailed 0
+  StrCpy $CoreXRestore 0
 
-  ${If} $CoreXExeTur = 2
-    ${If} $CoreXGercek11 = 1
-      Delete "${COREX_YEDEK_YOL}"
+  ${If} $CoreXExeKind = 2
+    ${If} $CoreXIsReal11 = 1
+      Delete "${COREX_BACKUP_PATH}"
     ${EndIf}
 
-    ${If} ${FileExists} "${COREX_YEDEK_YOL}"
-      ${If} $CoreXGercek11 = 1
-        StrCpy $CoreXYedekHata 1 ; eski .bak silinemedi
-      ${ElseIf} $CoreXEskiKayit = 1
-        StrCpy $CoreXGeriAl 1 ; exe yarim, .bak saglam
+    ${If} ${FileExists} "${COREX_BACKUP_PATH}"
+      ${If} $CoreXIsReal11 = 1
+        StrCpy $CoreXBackupFailed 1 ; the old .bak could not be deleted
+      ${ElseIf} $CoreXOldEntry = 1
+        StrCpy $CoreXRestore 1 ; the exe is incomplete, the .bak is intact
       ${EndIf}
       ClearErrors
       Return
     ${EndIf}
 
     ClearErrors
-    Rename "${COREX_EXE}" "${COREX_YEDEK_YOL}"
+    Rename "${COREX_EXE}" "${COREX_BACKUP_PATH}"
     ${If} ${Errors}
-      ; Adi degistirilemiyorsa kopyasi alinir ve boyutuna bakilir
+      ; If it cannot be renamed, it is copied and the size of the copy is checked
       Push "${COREX_EXE}"
-      Call CoreXBoyutOku
-      StrCpy $CoreXBoyut2 $CoreXBoyut
-      CopyFiles /SILENT "${COREX_EXE}" "${COREX_YEDEK_YOL}"
-      Push "${COREX_YEDEK_YOL}"
-      Call CoreXBoyutOku
-      ${If} $CoreXBoyut == ""
-      ${OrIf} $CoreXBoyut != $CoreXBoyut2
-        Delete "${COREX_YEDEK_YOL}"
-        StrCpy $CoreXYedekHata 1
+      Call CoreXReadSize
+      StrCpy $CoreXSize2 $CoreXSize
+      CopyFiles /SILENT "${COREX_EXE}" "${COREX_BACKUP_PATH}"
+      Push "${COREX_BACKUP_PATH}"
+      Call CoreXReadSize
+      ${If} $CoreXSize == ""
+      ${OrIf} $CoreXSize != $CoreXSize2
+        Delete "${COREX_BACKUP_PATH}"
+        StrCpy $CoreXBackupFailed 1
         ClearErrors
         Return
       ${EndIf}
     ${EndIf}
-    StrCpy $CoreXGeriAl 1
-  ${ElseIf} $CoreXExeTur = 0
-  ${AndIf} $CoreXEskiKayit = 1
-  ${AndIf} ${FileExists} "${COREX_YEDEK_YOL}"
-    StrCpy $CoreXGeriAl 1 ; onceki deneme yarida kalmis
+    StrCpy $CoreXRestore 1
+  ${ElseIf} $CoreXExeKind = 0
+  ${AndIf} $CoreXOldEntry = 1
+  ${AndIf} ${FileExists} "${COREX_BACKUP_PATH}"
+    StrCpy $CoreXRestore 1 ; an earlier attempt was interrupted
   ${EndIf}
   ClearErrors
 FunctionEnd
 
-; Kurulum basarisiz: .bak'i yerine koyar. Kayit defteri, kisayollar ve Run kaydi bu noktada
-; hala 1.1'indir; sablon onlari exe kopyalandiktan sonra yazar.
-Function CoreXGeriYukle
-  StrCpy $CoreXGeriSonuc 0
-  ${If} $CoreXGeriAl <> 1
+; The installation failed: puts the .bak back. At this point the registry, the shortcuts and the Run
+; entry still belong to 1.1; the template writes them after the exe is copied.
+Function CoreXPutBack
+  StrCpy $CoreXRestoreResult 0
+  ${If} $CoreXRestore <> 1
     Return
   ${EndIf}
-  StrCpy $CoreXGeriAl 0
+  StrCpy $CoreXRestore 0
 
-  Push "${COREX_YEDEK_YOL}"
-  Call CoreXBoyutOku
-  StrCpy $CoreXBoyut2 $CoreXBoyut
-  ${If} $CoreXBoyut2 == ""
-    StrCpy $CoreXGeriSonuc 2
+  Push "${COREX_BACKUP_PATH}"
+  Call CoreXReadSize
+  StrCpy $CoreXSize2 $CoreXSize
+  ${If} $CoreXSize2 == ""
+    StrCpy $CoreXRestoreResult 2
     Return
   ${EndIf}
 
-  ; Yedek kopyalanarak alindiysa 1.1 hala yerinde olabilir
+  ; If the backup was made by copying, 1.1 may still be in place
   Push "${COREX_EXE}"
-  Call CoreXBoyutOku
-  ${If} $CoreXBoyut != $CoreXBoyut2
+  Call CoreXReadSize
+  ${If} $CoreXSize != $CoreXSize2
     Delete "${COREX_EXE}"
     ClearErrors
-    Rename "${COREX_YEDEK_YOL}" "${COREX_EXE}"
+    Rename "${COREX_BACKUP_PATH}" "${COREX_EXE}"
     ${If} ${Errors}
-      CopyFiles /SILENT "${COREX_YEDEK_YOL}" "${COREX_EXE}"
+      CopyFiles /SILENT "${COREX_BACKUP_PATH}" "${COREX_EXE}"
     ${EndIf}
     Push "${COREX_EXE}"
-    Call CoreXBoyutOku
+    Call CoreXReadSize
   ${EndIf}
 
-  ${If} $CoreXBoyut == $CoreXBoyut2
-    StrCpy $CoreXGeriSonuc 1
+  ${If} $CoreXSize == $CoreXSize2
+    StrCpy $CoreXRestoreResult 1
   ${Else}
-    StrCpy $CoreXGeriSonuc 2
+    StrCpy $CoreXRestoreResult 2
   ${EndIf}
   ClearErrors
 FunctionEnd
 
-; Dil tablolari bu dosyadan sonra yuklendigi icin LangString kullanilmiyor (1055 = Turkce)
-!macro CoreXMesaj tr en
+; LangString is not used because the language tables load after this file (1055 = Turkish)
+!macro CoreXMessage tr en
   ${If} $LANGUAGE = 1055
     MessageBox MB_OK|MB_ICONEXCLAMATION "${tr}" /SD IDOK
   ${Else}
@@ -247,36 +247,36 @@ FunctionEnd
   ${EndIf}
 !macroend
 
-; NSIS bunu kurulum hata verdikten sonra pencere kapatilirken, sessiz kurulumda hemen cagirir.
-; Kopyalama sirasinda Iptal dugmesi kapalidir, bu yuzden .onUserAbort'ta is yok. WebView2
-; bolumu "Section Install"dan once calisir: orada hata olursa henuz hicbir sey degismemistir.
+; NSIS calls this after a failed installation while the window closes, or right away in a silent one.
+; Cancel is disabled during the copy, so .onUserAbort has nothing to do. The WebView2 section runs
+; before "Section Install": if it fails, nothing has changed yet.
 Function .onInstFailed
-  Call CoreXGeriYukle
-  ${If} $CoreXGeriSonuc = 1
-    !insertmacro CoreXMesaj \
+  Call CoreXPutBack
+  ${If} $CoreXRestoreResult = 1
+    !insertmacro CoreXMessage \
       "Kurulum tamamlanamadı. Eski sürüm (1.1) geri konuldu.$\n$\nFanın yönetilmesi için Core X V2 Fan'ı Başlat menüsünden yeniden aç." \
       "The installation did not finish. The old version (1.1) was put back.$\n$\nOpen Core X V2 Fan from the Start menu so that the fan is controlled again."
-  ${ElseIf} $CoreXGeriSonuc = 2
-    !insertmacro CoreXMesaj \
-      "Kurulum tamamlanamadı ve eski sürüm (1.1) geri konulamadı.$\n$\nKurulumu yeniden çalıştır ya da şu dosyanın adını CoreXV2Fan.exe yap:$\n${COREX_YEDEK_YOL}" \
-      "The installation did not finish and the old version (1.1) could not be put back.$\n$\nRun the installer again, or rename this file to CoreXV2Fan.exe:$\n${COREX_YEDEK_YOL}"
+  ${ElseIf} $CoreXRestoreResult = 2
+    !insertmacro CoreXMessage \
+      "Kurulum tamamlanamadı ve eski sürüm (1.1) geri konulamadı.$\n$\nKurulumu yeniden çalıştır ya da şu dosyanın adını CoreXV2Fan.exe yap:$\n${COREX_BACKUP_PATH}" \
+      "The installation did not finish and the old version (1.1) could not be put back.$\n$\nRun the installer again, or rename this file to CoreXV2Fan.exe:$\n${COREX_BACKUP_PATH}"
   ${EndIf}
 FunctionEnd
 
-; Sablon bu makroyu sayfa tanimlarinin arasinda, islevlerin disinda acar; degiskenleri o
-; noktada tanimli oldugu icin .onGUIInit islevi burada tanimlaniyor.
+; The template expands this macro between the page definitions, outside functions; the .onGUIInit
+; function is defined here because the template's variables exist at this point.
 !macro NSIS_HOOK_PREFINISHPAGE
-  Function CoreXPencereAcilirken
-    ; Onceki kurulum ve /D= yoksa varsayilan yer (dizin sayfasi bunu gosterir)
+  Function CoreXOnWindowOpen
+    ; Without an earlier install and /D=, use the default folder (the folder page shows it)
     ${If} $CmdLineInstallDir == ""
     ${AndIf} $PreviousInstallDir == ""
-      StrCpy $INSTDIR "${COREX_DIZIN}"
+      StrCpy $INSTDIR "${COREX_DIR}"
     ${EndIf}
 
-    ; "Onceki surum" sayfasi (pages\reinstall.nsh, PageReinstall) kaldirma kaydini SHCTX'ten
-    ; okur ve bulamazsa kendini atlar. Kayit HKCU'da; baglam HKLM'ye cevrilince sayfa atlanir
-    ; ve kayit defterine dokunulmamis olur (kurulumdan vazgecilirse 1.1 oldugu gibi kalir).
-    ; NSIS_HOOK_PREINSTALL baglami geri cevirir.
+    ; The "previous version" page (pages\reinstall.nsh, PageReinstall) reads the uninstall entry from
+    ; SHCTX and skips itself if it finds none. The entry is in HKCU; switching the context to HKLM skips
+    ; the page without touching the registry (1.1 stays as it is if the user cancels).
+    ; NSIS_HOOK_PREINSTALL switches the context back.
     SetShellVarContext all
   FunctionEnd
 !macroend
@@ -284,74 +284,74 @@ FunctionEnd
 !macro NSIS_HOOK_PREINSTALL
   SetShellVarContext current
 
-  ; Dosya yazilamazsa "Yoksay" secenegi olmasin: exe'siz bir kurulum basarili sayilirdi.
-  ; "Yeniden Dene / Iptal" kalir; iptal .onInstFailed'a gider.
+  ; No "Ignore" choice when a file cannot be written: an install without the exe would count as
+  ; successful. "Retry / Cancel" stay; cancel goes to .onInstFailed.
   AllowSkipFiles off
 
-  ; Sessiz kurulumda (/S) .onGUIInit calismaz: varsayilan yer burada ayarlanir. Sablonun az
-  ; once olusturdugu bos klasor silinir (RMDir dolu klasoru silmez).
+  ; In a silent install (/S) .onGUIInit does not run: the default folder is set here. The empty folder
+  ; the template has just created is removed (RMDir does not delete a folder with files).
   ${If} ${Silent}
   ${AndIf} $CmdLineInstallDir == ""
   ${AndIf} $PreviousInstallDir == ""
-    StrCpy $INSTDIR "${COREX_DIZIN}"
+    StrCpy $INSTDIR "${COREX_DIR}"
     SetOutPath $INSTDIR
     RMDir "$LOCALAPPDATA\CoreXV2Fan"
   ${EndIf}
 
-  Call CoreXKayitOku
-  Call CoreXExeBak
+  Call CoreXReadEntry
+  Call CoreXCheckExe
 
-  ${If} $CoreXExeTur = 2
-    ; Calisan 1.1'i kapat. Iki suzgec birlikte uygulanir: numara artik baska bir programa
-    ; aitse (eski oturum.json) hicbir sey kapanmaz. Tek dosyalik exe'nin ana sureci,
-    ; cocugu bitince gecici klasorunu silip kendisi kapanir; onun icin kisa bir bekleme.
-    Call CoreXPidOku
+  ${If} $CoreXExeKind = 2
+    ; Close a running 1.1. Both filters apply together: if the number now belongs to another program
+    ; (old oturum.json), nothing is closed. The main process of the one-file exe deletes its temporary
+    ; folder and exits when its child ends; the short wait is for that.
+    Call CoreXReadPid
     ${If} $CoreXPid != ""
       ExecShellWait "open" "$SYSDIR\taskkill.exe" '/F /FI "PID eq $CoreXPid" /FI "IMAGENAME eq CoreXV2Fan.exe"' SW_HIDE
       Sleep 1500
     ${EndIf}
-    ; Hala acik kalan varsa sablonun kendi denetimi: sorar, kapatir ya da kurulumu durdurur.
-    ; Yeniden adlandirmadan once yapilmali; sonra calisan kopya bu yolla bulunamaz.
+    ; If one is still open, the template's own check asks, closes it or stops the installation.
+    ; It has to run before the rename; after it, the running copy cannot be found this way.
     !insertmacro CheckIfAppIsRunning "${COREX_EXE}" "${PRODUCTNAME}"
   ${EndIf}
 
-  Call CoreXYedekle
-  ${If} $CoreXYedekHata = 1
-    !insertmacro CoreXMesaj \
+  Call CoreXMakeBackup
+  ${If} $CoreXBackupFailed = 1
+    !insertmacro CoreXMessage \
       "Eski sürüm (1.1) yedeklenemediği için kurulum durduruldu. 1.1 olduğu gibi duruyor.$\n$\nFanın yönetilmesi için 1.1'i yeniden aç. Sonra bilgisayarı yeniden başlatıp kurulumu tekrar dene." \
       "The installation was stopped because the old version (1.1) could not be backed up. Version 1.1 is unchanged.$\n$\nOpen 1.1 again so that the fan is controlled. Then restart the computer and try the installation again."
     Abort
   ${EndIf}
-  ; Calisan 2.x'i bu kancadan hemen sonra sablon denetler (CheckIfAppIsRunning).
+  ; The template checks for a running 2.x right after this hook (CheckIfAppIsRunning).
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-  ; Yeni exe yerinde: artik geri alma yok
-  StrCpy $CoreXGeriAl 0
+  ; The new exe is in place: no more putting back
+  StrCpy $CoreXRestore 0
   AllowSkipFiles on
 
-  ; Asagidakiler 1.1'in izlerine bakar; onceki deneme yarida kaldiysa da calissin diye
-  ; kosulsuzdur. "Windows ile baslat" bu klasordeki exe'yi gosteriyorsa yenisini gostersin.
-  ReadRegStr $CoreXMetin HKCU "${COREX_RUN}" "${PRODUCTNAME}"
-  ${StrLoc} $CoreXBulundu $CoreXMetin "${COREX_EXE}" ">"
-  ${If} $CoreXBulundu != ""
+  ; The lines below look for traces of 1.1; they have no condition so that they also run after an
+  ; interrupted attempt. If "Start with Windows" points to the exe in this folder, point it to the new one.
+  ReadRegStr $CoreXText HKCU "${COREX_RUN}" "${PRODUCTNAME}"
+  ${StrLoc} $CoreXFound $CoreXText "${COREX_EXE}" ">"
+  ${If} $CoreXFound != ""
     WriteRegStr HKCU "${COREX_RUN}" "${PRODUCTNAME}" '"$INSTDIR\${MAINBINARYNAME}.exe" --tepsi'
   ${EndIf}
 
-  ; 1.1'in kisayollarinin adi farkli: yenisinin yaninda ikinci bir kisayol kalmasin
-  !insertmacro IsShortcutTarget "$SMPROGRAMS\${COREX_ESKI_KISAYOL}" "${COREX_EXE}"
-  Pop $CoreXBulundu
-  ${If} $CoreXBulundu = 1
-    Delete "$SMPROGRAMS\${COREX_ESKI_KISAYOL}"
+  ; 1.1's shortcuts have another name: do not leave a second one next to the new one
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\${COREX_OLD_SHORTCUT}" "${COREX_EXE}"
+  Pop $CoreXFound
+  ${If} $CoreXFound = 1
+    Delete "$SMPROGRAMS\${COREX_OLD_SHORTCUT}"
   ${EndIf}
-  !insertmacro IsShortcutTarget "$DESKTOP\${COREX_ESKI_KISAYOL}" "${COREX_EXE}"
-  Pop $CoreXBulundu
-  ${If} $CoreXBulundu = 1
-    Delete "$DESKTOP\${COREX_ESKI_KISAYOL}"
+  !insertmacro IsShortcutTarget "$DESKTOP\${COREX_OLD_SHORTCUT}" "${COREX_EXE}"
+  Pop $CoreXFound
+  ${If} $CoreXFound = 1
+    Delete "$DESKTOP\${COREX_OLD_SHORTCUT}"
     Call CreateOrUpdateDesktopShortcut
   ${EndIf}
 
-  ; SHCNE_UPDATEITEM (SHCNF_PATHW | SHCNF_FLUSH), sonra SHCNE_ASSOCCHANGED (SHCNF_FLUSH)
+  ; SHCNE_UPDATEITEM (SHCNF_PATHW | SHCNF_FLUSH), then SHCNE_ASSOCCHANGED (SHCNF_FLUSH)
   System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$INSTDIR\${MAINBINARYNAME}.exe", p 0)'
   System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$SMPROGRAMS\${PRODUCTNAME}.lnk", p 0)'
   System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$DESKTOP\${PRODUCTNAME}.lnk", p 0)'
@@ -360,12 +360,12 @@ FunctionEnd
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
-  ; Sadece gercek kaldirmada. RMDir yalnizca bos klasoru siler.
+  ; Only in a real uninstall. RMDir deletes empty folders only.
   ${If} $UpdateMode <> 1
-    Delete "$INSTDIR\${COREX_YEDEK}"
+    Delete "$INSTDIR\${COREX_BACKUP}"
     Delete "$INSTDIR\simge_*.ico"
     RMDir "$INSTDIR"
-    Delete "${COREX_YEDEK_YOL}"
-    RMDir "${COREX_DIZIN}"
+    Delete "${COREX_BACKUP_PATH}"
+    RMDir "${COREX_DIR}"
   ${EndIf}
 !macroend

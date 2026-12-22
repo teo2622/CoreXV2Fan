@@ -9,7 +9,7 @@ those of the Rust standard library, are in `THIRD_PARTY_LICENSES.txt`. Bu dosya
 
 ## Pattern Monster (background patterns / arka plan desenleri)
 
-- Used in / kullanıldığı yer: `ui/desenler.json`
+- Used in / kullanıldığı yer: `ui/patterns.json`
 - Source / kaynak: <https://pattern.monster>,
   <https://github.com/catchspider2002/svelte-svg-patterns>
 - License / lisans: MIT
@@ -40,9 +40,9 @@ SOFTWARE.
 
 ## Saira (font / yazı tipi)
 
-- Used in / kullanıldığı yer: `ui/yazi/Saira-Variable.ttf`
+- Used in / kullanıldığı yer: `ui/fonts/Saira-Variable.ttf`
 - Source / kaynak: <https://github.com/Omnibus-Type/Saira>
-- License / lisans: SIL Open Font License 1.1 (also in `ui/yazi/OFL.txt`)
+- License / lisans: SIL Open Font License 1.1 (also in `ui/fonts/OFL.txt`)
 
 ```
 Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
@@ -205,6 +205,6 @@ Notes:
 To update this table and `THIRD_PARTY_LICENSES.txt` after changing dependencies:
 
 ```
-py araclar/lisans_uret.py
+py tools/make_licenses.py
 cargo tree --locked -p corexv2fan -e normal,no-proc-macro --target x86_64-pc-windows-msvc --prefix none -f "{l} | {p}"
 ```

@@ -27,7 +27,7 @@ fn is_key(k: &str) -> bool {
 }
 
 /// Keys in the HTML that start with `prefix` and end with `"` (e.g. `data-i18n="tab.fan"`).
-fn html_anahtarlari(html: &str, prefix: &str) -> BTreeSet<String> {
+fn html_keys(html: &str, prefix: &str) -> BTreeSet<String> {
     html.split(prefix).skip(1).filter_map(|x| x.split_once('"')).map(|(k, _)| k.to_string()).collect()
 }
 
@@ -64,7 +64,7 @@ fn keys_used_in_ui_exist_in_dictionary() {
     let html = read("index.html");
     let mut used = BTreeSet::new();
     for prefix in ["data-i18n=\"", "data-i18n-aria=\"", "data-i18n-html=\"", "data-i18n-title=\""] {
-        used.extend(html_anahtarlari(&html, prefix));
+        used.extend(html_keys(&html, prefix));
     }
     assert!(used.len() > 30, "few data-i18n keys in index.html: {}", used.len());
     let sections: BTreeSet<&str> = tr.keys().filter_map(|k| k.split_once('.')).map(|(b, _)| b).collect();
