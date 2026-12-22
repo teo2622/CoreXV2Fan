@@ -66,8 +66,8 @@ onaylanacak.
 - Sadece bu depodaki kaynak koddan, GitHub'daki
   [derleme akışıyla](../.github/workflows/build.yml) üretilen dosyalar.
 
-O zamana kadar indirdiğin dosyayı Releases sayfasındaki SHA-256 değeriyle
-karşılaştırabilirsin.
+O zamana kadar indirdiğiniz dosyayı Releases sayfasındaki SHA-256 değeriyle
+karşılaştırabilirsiniz.
 
 ### Gizlilik
 

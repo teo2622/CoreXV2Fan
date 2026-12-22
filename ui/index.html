@@ -98,7 +98,7 @@
     <span id="effect-label" data-i18n="light.effect">Efekt</span><div class="segment" role="radiogroup" aria-labelledby="effect-label" id="effect"><button role="radio" aria-checked="true" class="selected" data-e="Sabit" data-i18n="light.static">Sabit</button><button role="radio" aria-checked="false" data-e="Nefes" data-i18n="light.breathing">Nefes</button></div><span></span>
     <span data-i18n="light.display">Ekran kapanınca</span><label class="check"><input type="checkbox" id="display-off" checked> <span data-i18n="light.turn_off">Işığı söndür, ekran açılınca geri yak</span></label><span></span>
    </div>
-   <p class="small-note" data-i18n="light.note">Kutu ışığın şu anki durumunu bildirmiyor. Bu yüzden uygulama açılınca, uyanınca ve Synapse açıldıktan 10 sn sonra buradaki ayarı kutuya yeniden gönderir. Işığı kapatmak için parlaklığı %0'a çek.</p>
+   <p class="small-note" data-i18n="light.note">Kutu ışığın şu anki durumunu bildirmiyor. Bu yüzden uygulama açılınca, uyanınca ve Synapse açıldıktan 10 sn sonra buradaki ayarı kutuya yeniden gönderir. Işığı kapatmak için parlaklığı %0'a çekin.</p>
   </div>
 
   <div class="card" id="view-fan" role="tabpanel" aria-labelledby="tab-fan">
@@ -126,7 +126,7 @@
    <svg id="curve" viewBox="0 0 700 190" width="100%" role="group" data-i18n-aria="curve.title" aria-label="Fan eğrisi"></svg>
    <div class="row curve-bottom"><div class="legend hidden" role="radiogroup" data-i18n-aria="curve.edited" aria-label="Düzenlenen eğri" id="curve-select"><button role="radio" aria-checked="false" data-e="kasa"><i></i><span data-i18n="curve.case">Kasa eğrisi</span></button><button role="radio" aria-checked="false" data-e="gpu"><i></i><span data-i18n="curve.gpu">GPU eğrisi</span></button></div>
     <small class="unsaved hidden" id="curve-unsaved" role="status" data-i18n="curve.unsaved">Kaydedilmedi</small>
-    <span class="spacer"></span><small id="curve-hint" data-i18n="curve.hint">Noktaları sürükle ya da ok tuşlarıyla taşı (Shift: 5 kat) · Ctrl+Z geri al</small></div>
+    <span class="spacer"></span><small id="curve-hint" data-i18n="curve.hint">Noktaları sürükleyin ya da ok tuşlarıyla taşıyın (Shift: 5 kat) · Ctrl+Z geri al</small></div>
   </div>
  </div>
 
@@ -149,7 +149,7 @@
      <div class="mode" role="radiogroup" data-i18n-aria="appearance.type" aria-label="Tema türü"><button role="radio" id="mode-preset" data-i18n="appearance.preset">Hazır</button><button role="radio" id="mode-custom" data-i18n="appearance.custom">Özel</button></div>
      <div id="panel-preset">
       <div class="presets" id="presets" role="radiogroup" data-i18n-aria="appearance.presets" aria-label="Hazır temalar"></div>
-      <p class="note" data-i18n="appearance.preset_note">Hazır bir temayı seçip "Özel"e geçersen ayarları oradan değiştirmeye devam edebilirsin.</p>
+      <p class="note" data-i18n="appearance.preset_note">Hazır bir temayı seçip "Özel"e geçerseniz ayarları oradan değiştirmeye devam edebilirsiniz.</p>
      </div>
      <div id="panel-custom" class="hidden">
       <h4 data-i18n="appearance.colors">Renkler</h4>
@@ -161,10 +161,10 @@
       <div class="field"><label for="p-opacity" data-i18n="appearance.strength">Belirginlik</label><input type="range" id="p-opacity" min="0" max="40" step="1"><span id="p-opacity-d" class="number"></span></div>
       <div class="field"><label for="p-scale" data-i18n="appearance.size">Boyut</label><input type="range" id="p-scale" min="0.5" max="4" step="0.25"><span id="p-scale-d" class="number"></span></div>
       <div class="field"><label for="p-angle" data-i18n="appearance.angle">Açı</label><input type="range" id="p-angle" min="0" max="180" step="15"><span id="p-angle-d" class="number"></span></div>
-      <div class="buttons"><button class="button" id="pattern-upload" data-i18n="appearance.upload">Kendi deseni ya da resmini yükle</button><button class="button hidden" id="pattern-remove" data-i18n="appearance.remove_image">Resmi kaldır</button><button class="button" id="theme-export" data-i18n="appearance.export_theme">Temayı dışa aktar</button><button class="button" id="theme-import" data-i18n="appearance.import_theme">İçe aktar</button></div>
+      <div class="buttons"><button class="button" id="pattern-upload" data-i18n="appearance.upload">Desen ya da resim yükle</button><button class="button hidden" id="pattern-remove" data-i18n="appearance.remove_image">Resmi kaldır</button><button class="button" id="theme-export" data-i18n="appearance.export_theme">Temayı dışa aktar</button><button class="button" id="theme-import" data-i18n="appearance.import_theme">İçe aktar</button></div>
       <input type="file" id="pattern-file" class="hidden" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg" tabindex="-1" aria-hidden="true">
       <input type="file" id="theme-file" class="hidden" accept=".json,application/json" tabindex="-1" aria-hidden="true">
-      <p class="note" data-i18n="appearance.upload_note">Kendi desenin için pattern.monster'dan "Download as SVG" ile indirdiğin dosyayı ya da bir PNG/JPG resmi (en fazla 2 MB) seçebilirsin.</p>
+      <p class="note" data-i18n="appearance.upload_note">Kendi deseniniz için pattern.monster'dan "Download as SVG" ile indirdiğiniz dosyayı ya da bir PNG/JPG resmi (en fazla 2 MB) seçebilirsiniz.</p>
      </div>
      <h4 data-i18n="appearance.motion">Hareket</h4>
      <label class="check"><input type="checkbox" id="animation"> <span data-i18n="appearance.animation">Fan animasyonu</span></label>
@@ -176,7 +176,7 @@
      <fieldset><legend data-i18n="fan.type">Fan tipi</legend>
       <label class="option"><input type="radio" name="fan-type" value="noctua"><span><span data-i18n="fan.noctua">Noctua NF-A12x25 (400–1800 rpm)</span><small data-i18n="fan.noctua_note">Hazır profiller: Sessiz, Dengeli, Performans (bu uygulamanın)</small></span></label>
       <label class="option"><input type="radio" name="fan-type" value="stok"><span><span data-i18n="fan.stock">Kutunun kendi fanı (1000–2800 rpm)</span><small data-i18n="fan.stock_note">Hazır profiller Synapse'in varsayılan eğrileriyle aynı</small></span></label>
-      <label class="option"><input type="radio" name="fan-type" value="ozel"><span><span data-i18n="fan.custom">Özel</span><small data-i18n="fan.custom_note">Sınırları sen gir (300–2800 rpm). Fan hiçbir zaman durdurulmaz.</small></span></label>
+      <label class="option"><input type="radio" name="fan-type" value="ozel"><span><span data-i18n="fan.custom">Özel</span><small data-i18n="fan.custom_note">Sınırları siz girin (300–2800 rpm). Fan hiçbir zaman durdurulmaz.</small></span></label>
      </fieldset>
      <div class="field-row"><label for="f-min" data-i18n="fan.min">En düşük devir</label><input class="number-input" id="f-min" type="number" min="300" max="2800" step="50" aria-describedby="f-error"> rpm</div>
      <div class="field-row"><label for="f-max" data-i18n="fan.max">En yüksek devir</label><input class="number-input" id="f-max" type="number" min="300" max="2800" step="50" aria-describedby="f-error"> rpm</div>
@@ -238,11 +238,11 @@
    <div data-step="1">
     <h3 id="wizard-title"></h3>
     <p id="wizard-enclosure"></p>
-    <div class="warning-box" id="wizard-synapse" data-i18n-html="wizard.synapse">Synapse açık. Synapse'i başka cihazların için kullanıyorsan, Synapse'te Core X V2 &gt; Fan Control &gt; <b>Auto (Default)</b> seç. Yoksa ikisi aynı fanı yönetmeye çalışır.</div>
+    <div class="warning-box" id="wizard-synapse" data-i18n-html="wizard.synapse">Synapse açık. Synapse'i başka cihazlarınız için kullanıyorsanız, Synapse'te Core X V2 &gt; Fan Control &gt; <b>Auto (Default)</b> seçin. Yoksa ikisi aynı fanı yönetmeye çalışır.</div>
    </div>
    <div data-step="2" class="hidden">
     <h3 data-i18n="wizard.fan_title">Kutuda hangi fan var?</h3>
-    <p data-i18n="wizard.fan_description">Fanın çıkabileceği en yüksek devri belirler. Sonra Ayarlar &gt; Fan'dan değiştirebilirsin.</p>
+    <p data-i18n="wizard.fan_description">Fanın çıkabileceği en yüksek devri belirler. Sonra Ayarlar &gt; Fan'dan değiştirebilirsiniz.</p>
     <label class="option"><input type="radio" name="wizard-fan" value="noctua" checked><span data-i18n="wizard.noctua">Noctua NF-A12x25 (en fazla 1800 rpm)</span></label>
     <label class="option"><input type="radio" name="wizard-fan" value="stok"><span data-i18n="wizard.stock">Kutunun kendi fanı (en fazla 2800 rpm)</span></label>
     <label class="option"><input type="radio" name="wizard-fan" value="ozel"><span data-i18n="wizard.custom">Başka bir fan (sınırları kendim gireceğim)</span></label>

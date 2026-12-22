@@ -62,7 +62,7 @@ pub fn profile_name(p: &Profile, d: Lang) -> &str {
 
 pub fn old_version(d: Lang) -> &'static str {
     match d {
-        Lang::Tr => "Eski sürüm (1.1) çalışıyor. Onu tepsiden kapatıp tekrar dene.",
+        Lang::Tr => "Eski sürüm (1.1) çalışıyor. Onu tepsiden kapatıp tekrar deneyin.",
         Lang::En => "The old version (1.1) is running. Close it from the tray and try again.",
     }
 }
@@ -103,7 +103,7 @@ pub fn notification(b: &Notification, fahrenheit: bool, d: Lang) -> String {
     match (d, b) {
         (Lang::Tr, Notification::CaseThreshold(c)) => format!("Kasa sıcaklığı yüksek: {}", degrees(*c)),
         (Lang::Tr, Notification::GpuThreshold(c)) => format!("GPU sıcaklığı yüksek: {}", degrees(*c)),
-        (Lang::Tr, Notification::FanStopped) => "Fan dönmüyor. Fanın kablosunu kontrol et.".into(),
+        (Lang::Tr, Notification::FanStopped) => "Fan dönmüyor. Fanın kablosunu kontrol edin.".into(),
         (Lang::Tr, Notification::ConnectionLost) => "Kutu bağlantısı koptu. Yeniden bağlanılıyor…".into(),
         (Lang::Tr, Notification::SynapseControls) => "Synapse fanı yönetiyor — uygulama fana dokunmuyor.".into(),
         (Lang::En, Notification::CaseThreshold(c)) => format!("Case temperature high: {}", degrees(*c)),

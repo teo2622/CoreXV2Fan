@@ -254,11 +254,11 @@ Function .onInstFailed
   Call CoreXPutBack
   ${If} $CoreXRestoreResult = 1
     !insertmacro CoreXMessage \
-      "Kurulum tamamlanamadı. Eski sürüm (1.1) geri konuldu.$\n$\nFanın yönetilmesi için Core X V2 Fan'ı Başlat menüsünden yeniden aç." \
+      "Kurulum tamamlanamadı. Eski sürüm (1.1) geri konuldu.$\n$\nFanın yönetilmesi için Core X V2 Fan'ı Başlat menüsünden yeniden açın." \
       "The installation did not finish. The old version (1.1) was put back.$\n$\nOpen Core X V2 Fan from the Start menu so that the fan is controlled again."
   ${ElseIf} $CoreXRestoreResult = 2
     !insertmacro CoreXMessage \
-      "Kurulum tamamlanamadı ve eski sürüm (1.1) geri konulamadı.$\n$\nKurulumu yeniden çalıştır ya da şu dosyanın adını CoreXV2Fan.exe yap:$\n${COREX_BACKUP_PATH}" \
+      "Kurulum tamamlanamadı ve eski sürüm (1.1) geri konulamadı.$\n$\nKurulumu yeniden çalıştırın ya da şu dosyanın adını CoreXV2Fan.exe yapın:$\n${COREX_BACKUP_PATH}" \
       "The installation did not finish and the old version (1.1) could not be put back.$\n$\nRun the installer again, or rename this file to CoreXV2Fan.exe:$\n${COREX_BACKUP_PATH}"
   ${EndIf}
 FunctionEnd
@@ -318,7 +318,7 @@ FunctionEnd
   Call CoreXMakeBackup
   ${If} $CoreXBackupFailed = 1
     !insertmacro CoreXMessage \
-      "Eski sürüm (1.1) yedeklenemediği için kurulum durduruldu. 1.1 olduğu gibi duruyor.$\n$\nFanın yönetilmesi için 1.1'i yeniden aç. Sonra bilgisayarı yeniden başlatıp kurulumu tekrar dene." \
+      "Eski sürüm (1.1) yedeklenemediği için kurulum durduruldu. 1.1 olduğu gibi duruyor.$\n$\nFanın yönetilmesi için 1.1'i yeniden açın. Sonra bilgisayarı yeniden başlatıp kurulumu tekrar deneyin." \
       "The installation was stopped because the old version (1.1) could not be backed up. Version 1.1 is unchanged.$\n$\nOpen 1.1 again so that the fan is controlled. Then restart the computer and try the installation again."
     Abort
   ${EndIf}

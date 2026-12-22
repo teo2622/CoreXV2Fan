@@ -219,7 +219,7 @@ Monster (MIT), the font is Saira (SIL OFL 1.1). Full list:
 ## Türkçe
 
 Razer Core X V2 harici ekran kartı kutusunun fanını ve logo ışığını yöneten
-küçük bir Windows uygulaması. Tepside çalışır ve fanı, senin çizdiğin eğriye
+küçük bir Windows uygulaması. Tepside çalışır ve fanı, sizin çizdiğiniz eğriye
 göre döndürür.
 
 <img src="docs/screenshots/main_tr.png" width="760" alt="Ana ekran: sıcaklıklar, fan devri ve düzenlenebilir fan eğrisi">
@@ -234,13 +234,13 @@ yoktu. Ama hazır yapmışken GitHub'da paylaşayım, başkaları da kullanabils
 
 - Fan devrini kasa sıcaklığına, GPU sıcaklığına ya da hangisi daha yüksek devir
   istiyorsa ona göre ayarlar.
-- Hazır profiller: Sessiz, Dengeli, Performans. Kendi profillerini oluşturup
-  dosya olarak içe ve dışa aktarabilirsin.
-- Logo ışığının parlaklığını ve efektini (sabit / nefes) ayarlar, istersen
+- Hazır profiller: Sessiz, Dengeli, Performans. Kendi profillerinizi oluşturup
+  dosya olarak içe ve dışa aktarabilirsiniz.
+- Logo ışığının parlaklığını ve efektini (sabit / nefes) ayarlar, isterseniz
   ekran kapanınca söndürür.
-- GPU sıcaklığı, güç, voltaj, saat ve yük değerlerini gösterir (sürücün
+- GPU sıcaklığı, güç, voltaj, saat ve yük değerlerini gösterir (sürücünüz
   hangilerini veriyorsa).
-- Hazır temalar, kendi renklerin ve arka plan desenin; Türkçe ve İngilizce arayüz.
+- Hazır temalar, kendi renkleriniz ve arka plan deseniniz; Türkçe ve İngilizce arayüz.
 
 Uygulama internete bağlanmaz ve veri göndermez.
 
@@ -271,13 +271,13 @@ Görüntülerdeki değerler örnektir.
 |---|---|
 | Noctua NF-A12x25 (varsayılan) | 400–1800 rpm |
 | Kutunun kendi fanı | 1000–2800 rpm |
-| Özel | 300–2800 rpm arasında, sınırları sen girersin |
+| Özel | 300–2800 rpm arasında, sınırları siz girersiniz |
 
 - Uygulama fanı hiçbir zaman durdurmaz ve 300 rpm'in altına ayarlamaz.
-- İlk açılışta sorulan fan tipini doğru seç. Düşük devir daha az soğutma
-  demektir; yük altında sıcaklıkları kontrol et. Soruyu cevaplayana kadar fan
-  1000 rpm'in altına inmez; atlarsan "Kutunun kendi fanı" seçilir.
-- **Kutunun fanını değiştirmek senin sorumluluğundadır.** Kutunun garantisini
+- İlk açılışta sorulan fan tipini doğru seçin. Düşük devir daha az soğutma
+  demektir; yük altında sıcaklıkları kontrol edin. Soruyu cevaplayana kadar fan
+  1000 rpm'in altına inmez; atlarsanız "Kutunun kendi fanı" seçilir.
+- **Kutunun fanını değiştirmek sizin sorumluluğunuzdadır.** Kutunun garantisini
   etkileyebilir. Uygulama garanti verilmeden, olduğu gibi sunulur
   (bkz. [LICENSE](LICENSE)).
 
@@ -288,52 +288,52 @@ Görüntülerdeki değerler örnektir.
 - **Kurulum dosyası:** `CoreXV2Fan_2.0.1_x64-setup.exe`. Yönetici izni istemez,
   `%LOCALAPPDATA%\Programs\CoreXV2Fan` klasörüne kurar.
 - **Taşınabilir sürüm:** `CoreXV2Fan_2.0.1_portable.zip`. Zip'i kalıcı bir
-  klasöre çıkar ve içindeki `CoreXV2Fan.exe`yi çalıştır; kurulum gerekmez. Diğer
-  dosyalar lisans metinleridir. Ayarlarını yine `%APPDATA%\CoreXV2Fan` klasöründe
-  tutar. "Windows açılınca başlat"ı açarsan exe'nin o anki yeri kaydedilir;
-  klasörü sonra taşırsan ayarı kapatıp yeniden aç.
+  klasöre çıkarın ve içindeki `CoreXV2Fan.exe`yi çalıştırın; kurulum gerekmez. Diğer
+  dosyalar lisans metinleridir. Ayarlarınızı yine `%APPDATA%\CoreXV2Fan` klasöründe
+  tutar. "Windows açılınca başlat"ı açarsanız exe'nin o anki yeri kaydedilir;
+  klasörü sonra taşırsanız ayarı kapatıp yeniden açın.
 
 **SmartScreen uyarısı:** Dosyalar dijital olarak imzalı değil. Windows bu yüzden
 "Windows kişisel bilgisayarınızı korudu" diyebilir. Dosyayı bu projenin Releases
-sayfasından indirdiysen **Ek bilgi > Yine de çalıştır** ile devam edebilirsin.
-Emin değilsen kaynaktan kendin derle.
+sayfasından indirdiyseniz **Ek bilgi > Yine de çalıştır** ile devam edebilirsiniz.
+Emin değilseniz kaynaktan kendiniz derleyin.
 
 **WebView2:** Uygulama penceresi Microsoft Edge WebView2 ile çizilir; Windows
 11'de hazır gelir. Sadece bilgisayarda yoksa kurulum programı onu Microsoft'tan
 indirir. Olabilecek tek indirme budur ve onu uygulama değil, kurulum programı
 yapar. Taşınabilir sürüm WebView2 indirmez.
 
-**Güncelleme:** Önce uygulamayı tepsi menüsündeki **Çıkış** ile kapat; böylece fan
-kutuya bırakılır. Sonra yeni kurulum dosyasını çalıştır (taşınabilir sürümde
-klasördeki dosyaları yenileriyle değiştir) ve uygulamayı yeniden aç. Eskisini
-kaldırman gerekmez. Uygulama yeni sürüm olup olmadığını kendisi denetlemez.
+**Güncelleme:** Önce uygulamayı tepsi menüsündeki **Çıkış** ile kapatın; böylece fan
+kutuya bırakılır. Sonra yeni kurulum dosyasını çalıştırın (taşınabilir sürümde
+klasördeki dosyaları yenileriyle değiştirin) ve uygulamayı yeniden açın. Eskisini
+kaldırmanız gerekmez. Uygulama yeni sürüm olup olmadığını kendisi denetlemez.
 
-**Sürüm 1.1'den geçiş:** Önce 1.1'i tepsi menüsünden kapat, sonra kurulumu
-çalıştır. Tepsiden kapatılan 1.1 fanı sabit bir devirde bırakır (varsayılan 1000 rpm).
+**Sürüm 1.1'den geçiş:** Önce 1.1'i tepsi menüsünden kapatın, sonra kurulumu
+çalıştırın. Tepsiden kapatılan 1.1 fanı sabit bir devirde bırakır (varsayılan 1000 rpm).
 Açık kalırsa kurulum onu zorla kapatır ve fan son devrinde kalır. İki durumda da
 fan, 2.0 açılana kadar sıcaklığa tepki vermez. **Bu yüzden kurulum biter bitmez
-2.0'ı aç.** Ayarların ve profillerin ilk açılışta
+2.0'ı açın.** Ayarlarınız ve profilleriniz ilk açılışta
 taşınır; eski ayar dosyası `ayarlar_v1.json` olarak saklanır. Eski exe, kurulum
 klasöründe `CoreXV2Fan_v1.exe.bak` adıyla durur. Kurulum yarıda hata verirse eski
 exe'yi yerine koymaya çalışır ve sonucu söyler. LibreHardwareMonitor artık gerekmez.
 
 ### Razer Synapse ile birlikte kullanmak
 
-Synapse'i hiç kullanmıyorsan kapat ve Windows ile başlamasını engelle.
+Synapse'i hiç kullanmıyorsanız kapatın ve Windows ile başlamasını engelleyin.
 
-Synapse'i fare, klavye gibi başka cihazlar için kullanıyorsan açık kalabilir.
-Synapse, kutu bağlıyken Core X V2 bölümünü kaldırmana izin vermez; fanı
-yönetmesini şöyle bıraktırırsın:
+Synapse'i fare, klavye gibi başka cihazlar için kullanıyorsanız açık kalabilir.
+Synapse, kutu bağlıyken Core X V2 bölümünü kaldırmanıza izin vermez; fanı
+yönetmesini şöyle bıraktırabilirsiniz:
 
-1. Synapse'te **Core X V2** cihazını aç.
-2. **Fan Control** bölümünde **Auto (Default)** seç.
+1. Synapse'te **Core X V2** cihazını açın.
+2. **Fan Control** bölümünde **Auto (Default)** seçin.
 
 Bu ayarda Synapse'in fana yazmadığını, sadece okuduğunu gördük. Synapse
 açıkken fan yine de başka bir devre giderse uygulama önce kendi devrini bir kez
 yeniden uygular. Çakışma sürerse fana yazmayı bırakır ve bunu pencerede söyler.
-Synapse'i düzelttikten sonra **Tekrar dene**'ye bas ya da Synapse'i kapat.
+Synapse'i düzelttikten sonra **Tekrar dene**'ye basın ya da Synapse'i kapatın.
 
-### Bilmen iyi olur
+### Bilmeniz iyi olur
 
 - Uygulama kasa sıcaklığını kutuya bağlanınca ve sonra 30 saniyede bir sorar; kutu
   değişiklikleri kendisi de bildirir. Kutu soruya cevap vermezse ilk değerin
@@ -343,10 +343,10 @@ Synapse'i düzelttikten sonra **Tekrar dene**'ye bas ya da Synapse'i kapat.
 - Kutu bir süre fan komutlarını kabul etmezse (örneğin uykudan sonra) uygulama
   bunu pencerede söyler ve kabul edilene kadar denemeyi sürdürür.
 - Uygulama kapanınca fan, varsayılan olarak kutunun kendi yönetimine (Auto)
-  bırakılır. Bunu Ayarlar > Fan'dan değiştirebilirsin.
+  bırakılır. Bunu Ayarlar > Fan'dan değiştirebilirsiniz.
 - Bu sadece uygulama normal kapandığında olur. Uygulama çökerse ya da Görev
   Yöneticisi'nden sonlandırılırsa fan elle yönetimde ve son devrinde kalır;
-  sıcaklık artsa da hızlanmaz. Uygulamayı yeniden aç.
+  sıcaklık artsa da hızlanmaz. Uygulamayı yeniden açın.
 
 ### Ayarlar nerede?
 
@@ -357,19 +357,19 @@ Synapse'i düzelttikten sonra **Tekrar dene**'ye bas ya da Synapse'i kapat.
 
 ### Kaldırma
 
-1. Uygulamayı tepsi menüsündeki **Çıkış** ile kapat. Böylece fan, seçtiğin
+1. Uygulamayı tepsi menüsündeki **Çıkış** ile kapatın. Böylece fan, seçtiğiniz
    kapanış ayarına göre bırakılır.
 2. Windows **Ayarlar > Uygulamalar > Yüklü uygulamalar > CoreXV2Fan > Kaldır**.
 
 Kaldırma, uygulamayı, "Windows açılınca başlat" kaydını ve varsa 1.1'in yedeğini
-(`CoreXV2Fan_v1.exe.bak`) siler. 1.1'e dönmek istersen o dosyayı önce başka bir
-yere kopyala. Ayarların
-`%APPDATA%\CoreXV2Fan` klasöründe kalır; onları da istemiyorsan klasörü kendin
-sil. Kaldırma penceresindeki "Uygulama verilerini sil" kutusu bu klasörü değil,
+(`CoreXV2Fan_v1.exe.bak`) siler. 1.1'e dönmek isterseniz o dosyayı önce başka bir
+yere kopyalayın. Ayarlarınız
+`%APPDATA%\CoreXV2Fan` klasöründe kalır; onları da istemiyorsanız klasörü kendiniz
+silin. Kaldırma penceresindeki "Uygulama verilerini sil" kutusu bu klasörü değil,
 sadece pencerenin önbelleğini siler.
 
-Taşınabilir sürümde önce "Windows açılınca başlat"ı kapat, uygulamadan çık, sonra
-klasörünü sil.
+Taşınabilir sürümde önce "Windows açılınca başlat"ı kapatın, uygulamadan çıkın, sonra
+klasörünü silin.
 
 ### Kaynaktan derleme
 
@@ -389,8 +389,8 @@ cargo tauri build
   powershell -ExecutionPolicy Bypass -File tools\package.ps1
   ```
 
-  Betik, bilgisayarının klasör yollarını exe'den temizler. Düz `cargo tauri build`
-  çıktısında bu yollar, Windows kullanıcı adınla birlikte kalır.
+  Betik, bilgisayarınızın klasör yollarını exe'den temizler. Düz `cargo tauri build`
+  çıktısında bu yollar, Windows kullanıcı adınızla birlikte kalır.
 
 İlk derleme, kurulum dosyasını üreten NSIS'i indirir.
 
