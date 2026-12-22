@@ -1,0 +1,7 @@
+[workspace]
+members = ["cekirdek", "src-tauri"]
+resolver = "3"
+
+# Bagimliliklar sonraki gorevlerde kullanilacak; o zamana dek uyari verme.
+[workspace.lints.cargo]
+unused_dependencies = "allow"

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CoreXV2Fan",
+  "mainBinaryName": "CoreXV2Fan",
+  "version": "2.0.0",
+  "identifier": "io.github.corexv2fan",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "teo2622",
+    "copyright": "Copyright (c) 2026 teo2622",
+    "license": "MIT",
+    "shortDescription": "Core X V2 fan ve ışık denetimi",
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD_PARTY.md": "THIRD_PARTY.md",
+      "../THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "languages": ["English", "Turkish"],
+        "installerHooks": "windows/kurulum_kancalari.nsh"
+      }
+    }
+  }
+}

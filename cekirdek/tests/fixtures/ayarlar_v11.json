@@ -1,0 +1,31 @@
+{
+  "kaynak": "max",
+  "aktif_profil": "Gece",
+  "profiller": {
+    "Sessiz": {
+      "kasa_egrisi": [[42, 500], [45, 700], [48, 1000], [51, 1400], [53, 1800]],
+      "gpu_egrisi": [[60, 450], [70, 650], [78, 1000], [85, 1400], [92, 1800]]
+    },
+    "Dengeli": {
+      "kasa_egrisi": [[40, 600], [43, 800], [46, 1100], [49, 1450], [52, 1800]],
+      "gpu_egrisi": [[55, 550], [65, 750], [72, 1100], [80, 1500], [88, 1800]]
+    },
+    "Performans": {
+      "kasa_egrisi": [[38, 800], [41, 1000], [44, 1300], [47, 1600], [50, 1800]],
+      "gpu_egrisi": [[50, 700], [60, 1000], [68, 1300], [75, 1600], [82, 1800]]
+    },
+    "Gece": {
+      "kasa_egrisi": [[40, 400], [50, 900], [55, 1500]],
+      "gpu_egrisi": [[60, 400], [80, 1000], [90, 1700]]
+    }
+  },
+  "gpu_sensor_adi": "Hot Spot",
+  "lhm_adresi": "http://localhost:8085/data.json",
+  "min_rpm": 400,
+  "max_rpm": 1800,
+  "yavaslama_gecikmesi_sn": 20,
+  "guncelleme_sn": 2,
+  "yedek_rpm": 1000,
+  "cikis_rpm": 1000,
+  "uyarilar": {"acik": true, "kasa_esik": 50, "gpu_esik": 95, "fan_durdu": true, "baglanti": true}
+}
