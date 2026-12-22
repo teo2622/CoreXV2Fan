@@ -1,0 +1,271 @@
+{
+  "surum": 2,
+  "fan_tipi": {
+    "tip": "ozel",
+    "min": 500,
+    "max": 1700
+  },
+  "yedek_rpm": 900,
+  "gpu_adi": "RX 9070 XT",
+  "aktif_profil": "Gece",
+  "profiller": [
+    {
+      "ad": "Sessiz",
+      "kaynak": "gpu",
+      "gpu_sensor": "cekirdek",
+      "kasa_egrisi": [
+        [
+          42.0,
+          500
+        ],
+        [
+          45.0,
+          700
+        ],
+        [
+          48.0,
+          1000
+        ],
+        [
+          51.0,
+          1400
+        ],
+        [
+          53.0,
+          1800
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          60.0,
+          450
+        ],
+        [
+          70.0,
+          650
+        ],
+        [
+          78.0,
+          1000
+        ],
+        [
+          85.0,
+          1400
+        ],
+        [
+          92.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": true
+    },
+    {
+      "ad": "Dengeli",
+      "kaynak": "yuksek_olan",
+      "gpu_sensor": "hotspot",
+      "kasa_egrisi": [
+        [
+          40.0,
+          600
+        ],
+        [
+          43.0,
+          800
+        ],
+        [
+          46.0,
+          1100
+        ],
+        [
+          49.0,
+          1450
+        ],
+        [
+          52.0,
+          1800
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          55.0,
+          550
+        ],
+        [
+          65.0,
+          750
+        ],
+        [
+          72.0,
+          1100
+        ],
+        [
+          80.0,
+          1500
+        ],
+        [
+          88.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": true
+    },
+    {
+      "ad": "Performans",
+      "kaynak": "yuksek_olan",
+      "gpu_sensor": "hotspot",
+      "kasa_egrisi": [
+        [
+          38.0,
+          800
+        ],
+        [
+          41.0,
+          1000
+        ],
+        [
+          44.0,
+          1300
+        ],
+        [
+          47.0,
+          1600
+        ],
+        [
+          50.0,
+          1800
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          50.0,
+          700
+        ],
+        [
+          60.0,
+          1000
+        ],
+        [
+          68.0,
+          1300
+        ],
+        [
+          75.0,
+          1600
+        ],
+        [
+          82.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": true
+    },
+    {
+      "ad": "Gece",
+      "kaynak": "kasa",
+      "gpu_sensor": "bellek",
+      "kasa_egrisi": [
+        [
+          40.0,
+          400
+        ],
+        [
+          50.0,
+          900
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          55.0,
+          550
+        ],
+        [
+          65.0,
+          750
+        ],
+        [
+          72.0,
+          1100
+        ],
+        [
+          80.0,
+          1500
+        ],
+        [
+          88.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": false
+    }
+  ],
+  "isik": {
+    "acik": false,
+    "parlaklik": 42,
+    "efekt": "Nefes",
+    "ekran_kapaninca_sondur": true
+  },
+  "cikis": {
+    "tur": "sabit",
+    "rpm": 900
+  },
+  "windows_ile_baslat": false,
+  "tepside_baslat": false,
+  "bildirimler": {
+    "kasa_esik": null,
+    "gpu_esik": 88,
+    "fan_durdu": false,
+    "baglanti": false,
+    "synapse": false
+  },
+  "dil": "en",
+  "birim_f": true,
+  "gorunum": {
+    "hazir": "buz",
+    "mod": "ozel",
+    "renkler": {
+      "vurgu": "#FF8000"
+    }
+  },
+  "sihirbaz_tamam": true,
+  "tasindi": true
+}

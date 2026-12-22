@@ -1,0 +1,258 @@
+{
+  "surum": 2,
+  "fan_tipi": {
+    "tip": "noctua"
+  },
+  "yedek_rpm": 1000,
+  "gpu_adi": null,
+  "aktif_profil": "Gece",
+  "profiller": [
+    {
+      "ad": "Sessiz",
+      "kaynak": "yuksek_olan",
+      "gpu_sensor": "hotspot",
+      "kasa_egrisi": [
+        [
+          42.0,
+          500
+        ],
+        [
+          45.0,
+          700
+        ],
+        [
+          48.0,
+          1000
+        ],
+        [
+          51.0,
+          1400
+        ],
+        [
+          53.0,
+          1800
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          60.0,
+          450
+        ],
+        [
+          70.0,
+          650
+        ],
+        [
+          78.0,
+          1000
+        ],
+        [
+          85.0,
+          1400
+        ],
+        [
+          92.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": true
+    },
+    {
+      "ad": "Dengeli",
+      "kaynak": "yuksek_olan",
+      "gpu_sensor": "hotspot",
+      "kasa_egrisi": [
+        [
+          40.0,
+          600
+        ],
+        [
+          43.0,
+          800
+        ],
+        [
+          46.0,
+          1100
+        ],
+        [
+          49.0,
+          1450
+        ],
+        [
+          52.0,
+          1800
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          55.0,
+          550
+        ],
+        [
+          65.0,
+          750
+        ],
+        [
+          72.0,
+          1100
+        ],
+        [
+          80.0,
+          1500
+        ],
+        [
+          88.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": true
+    },
+    {
+      "ad": "Performans",
+      "kaynak": "yuksek_olan",
+      "gpu_sensor": "hotspot",
+      "kasa_egrisi": [
+        [
+          38.0,
+          800
+        ],
+        [
+          41.0,
+          1000
+        ],
+        [
+          44.0,
+          1300
+        ],
+        [
+          47.0,
+          1600
+        ],
+        [
+          50.0,
+          1800
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          50.0,
+          700
+        ],
+        [
+          60.0,
+          1000
+        ],
+        [
+          68.0,
+          1300
+        ],
+        [
+          75.0,
+          1600
+        ],
+        [
+          82.0,
+          1800
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": true
+    },
+    {
+      "ad": "Gece",
+      "kaynak": "yuksek_olan",
+      "gpu_sensor": "hotspot",
+      "kasa_egrisi": [
+        [
+          40.0,
+          400
+        ],
+        [
+          50.0,
+          900
+        ],
+        [
+          55.0,
+          1500
+        ]
+      ],
+      "gpu_egrisi": [
+        [
+          60.0,
+          400
+        ],
+        [
+          80.0,
+          1000
+        ],
+        [
+          90.0,
+          1700
+        ]
+      ],
+      "bellek_egrisi": [
+        [
+          70.0,
+          400
+        ],
+        [
+          90.0,
+          1800
+        ]
+      ],
+      "hazir": false
+    }
+  ],
+  "isik": {
+    "acik": true,
+    "parlaklik": 60,
+    "efekt": "Sabit",
+    "ekran_kapaninca_sondur": true
+  },
+  "cikis": {
+    "tur": "kutuya_birak"
+  },
+  "windows_ile_baslat": true,
+  "tepside_baslat": true,
+  "bildirimler": {
+    "kasa_esik": 50,
+    "gpu_esik": 95,
+    "fan_durdu": true,
+    "baglanti": true,
+    "synapse": true
+  },
+  "dil": null,
+  "birim_f": false,
+  "gorunum": {},
+  "sihirbaz_tamam": false,
+  "tasindi": true
+}

@@ -458,6 +458,42 @@ mod testler {
         p
     }
 
+    /// Kayitli dosyalarin bicimi (alan ve deger adlari) hicbir surumde degismemeli: yoksa
+    /// kullanicilarin ayarlari ve disa aktardigi profiller okunamaz.
+    #[test]
+    fn dosya_bicimi_degismez() {
+        let mut a = Ayarlar { fan_tipi: FanTipi::Ozel { min: 500, max: 1700 }, ..Default::default() }.dogrula_ve_normallestir().unwrap();
+        let mut g = gece();
+        g.kaynak = Kaynak::Kasa;
+        g.gpu_sensor = GpuSensor::Bellek;
+        a.profiller.push(g);
+        a.profiller[0].kaynak = Kaynak::Gpu;
+        a.profiller[0].gpu_sensor = GpuSensor::Cekirdek;
+        a.aktif_profil = "Gece".into();
+        a.yedek_rpm = 900;
+        a.gpu_adi = Some("RX 9070 XT".into());
+        a.isik = IsikAyari { acik: false, parlaklik: 42, efekt: crate::cerceve::Efekt::Nefes, ekran_kapaninca_sondur: true };
+        a.cikis = CikisDavranisi::Sabit { rpm: 900 };
+        a.windows_ile_baslat = false;
+        a.tepside_baslat = false;
+        a.bildirimler = Bildirimler { kasa_esik: None, gpu_esik: Some(88), fan_durdu: false, baglanti: false, synapse: false };
+        a.dil = Some("en".into());
+        a.birim_f = true;
+        a.gorunum = serde_json::json!({"mod": "ozel", "hazir": "buz", "renkler": {"vurgu": "#FF8000"}});
+        a.sihirbaz_tamam = true;
+        a.tasindi = true;
+        let (_d, y) = dizin();
+        a.kaydet(&y).unwrap();
+        let yazilan = std::fs::read_to_string(&y).unwrap();
+        assert_eq!(yazilan, include_str!("../tests/fixtures/settings_v2.json"));
+        assert_eq!(yukle(&y), a);
+
+        let tasinan = serde_json::to_string_pretty(&tasi_v1(serde_json::from_str(V11).unwrap())).unwrap();
+        assert_eq!(tasinan, include_str!("../tests/fixtures/settings_v2_from_v1.json"));
+        let profil = crate::profil::profil_disa(a.aktif());
+        assert_eq!(profil, include_str!("../tests/fixtures/profile_export.json"));
+    }
+
     #[test]
     fn dosya_yoksa_varsayilan() {
         let (d, y) = dizin();
