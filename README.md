@@ -194,6 +194,11 @@ cargo tauri build
 sürümüne aittir. Kutunun USB komutları [docs/PROTOKOL.md](docs/PROTOKOL.md)
 dosyasında.
 
+### İmza politikası (Code signing policy)
+
+Dosyalar henüz imzalı değil. Kimin neyi, nasıl imzalayacağı ve gizlilik bilgisi:
+[Code signing policy](docs/CODE_SIGNING_POLICY.md#türkçe).
+
 ### Lisans
 
 Uygulama [MIT](LICENSE) lisanslıdır. Arka plan desenleri Pattern Monster (MIT),
@@ -391,6 +396,11 @@ The first build downloads NSIS, which creates the installer.
 The Python files in `src/`, `derle.py`, `test/` and `dist/` belong to the old
 version 1.1. The enclosure's USB commands are in
 [docs/PROTOKOL.md](docs/PROTOKOL.md) (in Turkish).
+
+### Code signing policy
+
+The files are not signed yet. Who will sign what and how, and the privacy policy:
+[Code signing policy](docs/CODE_SIGNING_POLICY.md).
 
 ### License
 

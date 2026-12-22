@@ -7,7 +7,8 @@ Set-Location (Split-Path $PSScriptRoot)
 
 & cargo test --workspace --locked
 if ($LASTEXITCODE -ne 0) { throw "testler basarisiz ($LASTEXITCODE)" }
-& py araclar\lisans_uret.py --denetle
+$python = if (Get-Command py -ErrorAction SilentlyContinue) { 'py' } else { 'python' }
+& $python araclar\lisans_uret.py --denetle
 if ($LASTEXITCODE -ne 0) { throw "lisans dosyalari guncel degil ($LASTEXITCODE)" }
 
 $surum = (Get-Content src-tauri\tauri.conf.json -Raw -Encoding UTF8 | ConvertFrom-Json).version
